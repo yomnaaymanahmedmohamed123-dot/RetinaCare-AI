@@ -1,0 +1,8 @@
+,acc (mine),acc (Seif),macro F1 (mine),macro F1 (Seif),skip err (mine),skip err (Seif),reproduced
+e0_baseline,0.7568,0.7732,0.5956,0.572,32,35.0,CHECK
+e1_finetune_last30,0.7322,0.7432,0.5877,0.6026,32,26.0,CHECK
+e2_augmentation,0.7268,0.6967,0.5792,0.4964,26,39.0,CHECK
+e3_clahe_frozen,0.7568,0.7568,0.6149,0.6149,23,23.0,OK
+e4_resized_ft50,0.7814,0.7814,0.6526,0.6526,25,25.0,OK
+e5_aug_ft30,0.7077,0.7077,0.5548,0.5548,25,25.0,OK
+e6_clahe_ft30,0.765,0.765,0.6288,0.6288,26,26.0,OK
