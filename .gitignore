@@ -221,3 +221,46 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================
+# RetinaCare AI - Project Rules
+# ==============================
+
+# API keys and credentials
+.env.*
+!.env.example
+kaggle.json
+credentials.json
+
+# Raw and processed datasets
+datasets/
+raw_data/
+processed_data/
+train_images/
+val_images/
+test_images/
+*.zip
+
+# Trained models and checkpoints
+*.keras
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.onnx
+*.tflite
+checkpoints/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
