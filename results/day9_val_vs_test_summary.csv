@@ -1,0 +1,10 @@
+,validation,test
+images,366.0,366.0
+accuracy,0.7678,0.7623
+macro_f1,0.6451,0.5733
+qwk,0.8564,0.8675
+errors,85.0,87.0
+neighbor_errors,62.0,72.0
+skip_grade_errors,23.0,15.0
+under_graded,38.0,52.0
+over_graded,47.0,35.0

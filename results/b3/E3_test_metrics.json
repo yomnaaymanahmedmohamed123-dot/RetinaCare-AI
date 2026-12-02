@@ -1,0 +1,12 @@
+{
+    "Experiment": "E3",
+    "Model": "EfficientNetB3",
+    "Evaluation": "Final Test Set",
+    "Test Samples": 366,
+    "Accuracy": 0.7622950819672131,
+    "Macro Precision": 0.6108694064450754,
+    "Macro Recall": 0.6200390606298443,
+    "Macro F1": 0.5733469025205657,
+    "Weighted F1": 0.7708933732428223,
+    "Quadratic Weighted Kappa": 0.8674677789252042
+}

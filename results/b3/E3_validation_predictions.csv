@@ -1,0 +1,367 @@
+true_label,predicted_label,true_class,predicted_class,confidence
+2,2,Moderate,Moderate,0.61395913
+4,4,Proliferative DR,Proliferative DR,0.7296505
+1,1,Mild,Mild,0.98164153
+0,0,No DR,No DR,0.99013597
+0,0,No DR,No DR,0.99851805
+4,4,Proliferative DR,Proliferative DR,0.4936574
+0,0,No DR,No DR,0.95546746
+2,2,Moderate,Moderate,0.55056846
+2,2,Moderate,Moderate,0.5895032
+1,1,Mild,Mild,0.9933601
+0,0,No DR,No DR,0.867056
+2,1,Moderate,Mild,0.46617347
+0,0,No DR,No DR,0.8846752
+3,3,Severe,Severe,0.8087652
+1,1,Mild,Mild,0.5780734
+0,0,No DR,No DR,0.97611755
+2,2,Moderate,Moderate,0.39759097
+0,0,No DR,No DR,0.864873
+0,0,No DR,No DR,0.9971168
+2,2,Moderate,Moderate,0.64602077
+2,2,Moderate,Moderate,0.33020988
+0,0,No DR,No DR,0.991524
+1,1,Mild,Mild,0.96714157
+2,3,Moderate,Severe,0.7062479
+0,0,No DR,No DR,0.999933
+2,1,Moderate,Mild,0.33977175
+0,0,No DR,No DR,0.87636596
+0,0,No DR,No DR,0.94983655
+0,0,No DR,No DR,0.99752337
+0,0,No DR,No DR,0.9555744
+0,0,No DR,No DR,0.9991602
+0,0,No DR,No DR,0.9598435
+4,2,Proliferative DR,Moderate,0.4236223
+2,0,Moderate,No DR,0.8007796
+4,2,Proliferative DR,Moderate,0.4197298
+2,2,Moderate,Moderate,0.5323591
+0,0,No DR,No DR,0.96030366
+0,0,No DR,No DR,0.9821015
+4,4,Proliferative DR,Proliferative DR,0.39329678
+0,0,No DR,No DR,0.94739234
+4,1,Proliferative DR,Mild,0.4930265
+2,4,Moderate,Proliferative DR,0.54519516
+2,2,Moderate,Moderate,0.3553525
+4,4,Proliferative DR,Proliferative DR,0.5974636
+2,1,Moderate,Mild,0.6475176
+1,4,Mild,Proliferative DR,0.47649497
+2,4,Moderate,Proliferative DR,0.6458757
+4,1,Proliferative DR,Mild,0.36212397
+0,0,No DR,No DR,0.9035718
+3,4,Severe,Proliferative DR,0.5846898
+1,2,Mild,Moderate,0.5383604
+2,2,Moderate,Moderate,0.3489429
+2,1,Moderate,Mild,0.639689
+2,2,Moderate,Moderate,0.5923081
+2,3,Moderate,Severe,0.40971026
+0,0,No DR,No DR,0.9474619
+3,2,Severe,Moderate,0.48394814
+0,0,No DR,No DR,0.98601586
+2,3,Moderate,Severe,0.6290045
+1,1,Mild,Mild,0.94500107
+0,0,No DR,No DR,0.9996898
+2,2,Moderate,Moderate,0.59597003
+0,0,No DR,No DR,0.9429139
+0,0,No DR,No DR,0.99930763
+0,0,No DR,No DR,0.98260653
+0,0,No DR,No DR,0.91646606
+2,2,Moderate,Moderate,0.4522379
+2,2,Moderate,Moderate,0.55160207
+0,0,No DR,No DR,0.9853775
+0,0,No DR,No DR,0.9843315
+0,0,No DR,No DR,0.9890836
+1,3,Mild,Severe,0.4947782
+1,1,Mild,Mild,0.8637071
+0,0,No DR,No DR,0.94962364
+3,3,Severe,Severe,0.8659109
+0,0,No DR,No DR,0.9913378
+2,2,Moderate,Moderate,0.6476246
+0,0,No DR,No DR,0.9999484
+2,2,Moderate,Moderate,0.4702763
+0,0,No DR,No DR,0.9990101
+1,1,Mild,Mild,0.7634202
+3,3,Severe,Severe,0.35058293
+1,4,Mild,Proliferative DR,0.8093172
+0,0,No DR,No DR,0.9994942
+2,2,Moderate,Moderate,0.7913431
+0,0,No DR,No DR,0.9994192
+0,0,No DR,No DR,0.988513
+3,3,Severe,Severe,0.80284965
+4,4,Proliferative DR,Proliferative DR,0.9269162
+2,2,Moderate,Moderate,0.36079457
+2,2,Moderate,Moderate,0.5338266
+0,0,No DR,No DR,0.95779425
+0,0,No DR,No DR,0.9999852
+0,0,No DR,No DR,0.8988963
+0,1,No DR,Mild,0.72653437
+1,1,Mild,Mild,0.63653034
+0,0,No DR,No DR,0.99882025
+3,2,Severe,Moderate,0.49424478
+1,2,Mild,Moderate,0.60850734
+0,0,No DR,No DR,0.92161584
+2,3,Moderate,Severe,0.577358
+2,2,Moderate,Moderate,0.8013951
+0,0,No DR,No DR,0.99973184
+0,0,No DR,No DR,0.9838791
+0,0,No DR,No DR,0.9980702
+4,4,Proliferative DR,Proliferative DR,0.5520871
+4,1,Proliferative DR,Mild,0.81158346
+0,0,No DR,No DR,0.9994979
+0,0,No DR,No DR,0.88700336
+1,1,Mild,Mild,0.8206969
+2,3,Moderate,Severe,0.69523394
+4,4,Proliferative DR,Proliferative DR,0.610543
+0,1,No DR,Mild,0.56988424
+0,0,No DR,No DR,0.8844796
+2,3,Moderate,Severe,0.9364262
+0,2,No DR,Moderate,0.41532537
+0,1,No DR,Mild,0.5680719
+0,0,No DR,No DR,0.97596234
+0,0,No DR,No DR,0.99965346
+0,0,No DR,No DR,0.9999505
+3,2,Severe,Moderate,0.5316658
+0,0,No DR,No DR,0.9998456
+2,1,Moderate,Mild,0.34763977
+2,3,Moderate,Severe,0.72270644
+0,0,No DR,No DR,0.94156367
+0,0,No DR,No DR,0.94049513
+4,4,Proliferative DR,Proliferative DR,0.913343
+0,0,No DR,No DR,0.9996867
+0,0,No DR,No DR,0.99939
+1,0,Mild,No DR,0.52402294
+0,0,No DR,No DR,0.99072963
+2,2,Moderate,Moderate,0.45641598
+0,0,No DR,No DR,0.9437804
+2,3,Moderate,Severe,0.45103356
+2,2,Moderate,Moderate,0.45298353
+2,4,Moderate,Proliferative DR,0.78107536
+1,1,Mild,Mild,0.47320083
+0,0,No DR,No DR,0.89061296
+0,0,No DR,No DR,0.9834992
+1,1,Mild,Mild,0.9280427
+0,0,No DR,No DR,0.99293077
+0,0,No DR,No DR,0.97872293
+0,0,No DR,No DR,0.9642621
+2,2,Moderate,Moderate,0.5617676
+0,0,No DR,No DR,0.9995505
+2,2,Moderate,Moderate,0.35062137
+1,1,Mild,Mild,0.8871907
+4,2,Proliferative DR,Moderate,0.6658247
+0,0,No DR,No DR,0.9624028
+2,2,Moderate,Moderate,0.6629644
+0,0,No DR,No DR,0.9858807
+2,1,Moderate,Mild,0.47223517
+0,0,No DR,No DR,0.8481306
+0,0,No DR,No DR,0.9304494
+0,0,No DR,No DR,0.9995353
+0,0,No DR,No DR,0.92399627
+0,0,No DR,No DR,0.99984384
+0,1,No DR,Mild,0.9285104
+4,4,Proliferative DR,Proliferative DR,0.5001588
+2,1,Moderate,Mild,0.49029568
+0,0,No DR,No DR,0.99883515
+0,0,No DR,No DR,0.810078
+2,2,Moderate,Moderate,0.47216967
+2,2,Moderate,Moderate,0.65853846
+2,2,Moderate,Moderate,0.55403346
+3,3,Severe,Severe,0.7248292
+2,4,Moderate,Proliferative DR,0.40409005
+0,0,No DR,No DR,0.99994195
+3,3,Severe,Severe,0.5676681
+0,0,No DR,No DR,0.9999187
+0,0,No DR,No DR,0.5202116
+0,0,No DR,No DR,0.9973502
+0,0,No DR,No DR,0.9837421
+4,3,Proliferative DR,Severe,0.6780787
+0,0,No DR,No DR,0.96442187
+2,2,Moderate,Moderate,0.4107327
+0,0,No DR,No DR,0.9995881
+1,3,Mild,Severe,0.4371824
+0,0,No DR,No DR,0.93434966
+0,0,No DR,No DR,0.9945574
+0,0,No DR,No DR,0.75634474
+2,4,Moderate,Proliferative DR,0.47232085
+0,0,No DR,No DR,0.78107494
+0,0,No DR,No DR,0.9983247
+0,0,No DR,No DR,0.9678211
+0,0,No DR,No DR,0.9932346
+2,2,Moderate,Moderate,0.4820813
+0,0,No DR,No DR,0.9999038
+1,1,Mild,Mild,0.95351857
+3,3,Severe,Severe,0.66154647
+1,1,Mild,Mild,0.7972403
+0,0,No DR,No DR,0.9958259
+4,4,Proliferative DR,Proliferative DR,0.7266016
+0,0,No DR,No DR,0.86637014
+0,0,No DR,No DR,0.99952173
+2,2,Moderate,Moderate,0.5047796
+4,4,Proliferative DR,Proliferative DR,0.5705715
+0,0,No DR,No DR,0.95825803
+1,2,Mild,Moderate,0.48915574
+0,0,No DR,No DR,0.99868566
+3,3,Severe,Severe,0.58874077
+0,0,No DR,No DR,0.8932591
+2,3,Moderate,Severe,0.48590103
+2,1,Moderate,Mild,0.67392874
+0,0,No DR,No DR,0.8395429
+1,2,Mild,Moderate,0.6327103
+0,0,No DR,No DR,0.9999696
+3,3,Severe,Severe,0.60751265
+3,3,Severe,Severe,0.74653393
+1,1,Mild,Mild,0.58368087
+2,2,Moderate,Moderate,0.77931416
+0,0,No DR,No DR,0.5623717
+0,0,No DR,No DR,0.9098232
+2,1,Moderate,Mild,0.46973777
+2,3,Moderate,Severe,0.46240565
+0,0,No DR,No DR,0.9877679
+2,3,Moderate,Severe,0.43164802
+0,0,No DR,No DR,0.9997266
+0,0,No DR,No DR,0.50542337
+2,3,Moderate,Severe,0.7524805
+1,1,Mild,Mild,0.9647724
+0,0,No DR,No DR,0.99987555
+0,0,No DR,No DR,0.8665111
+1,1,Mild,Mild,0.93374157
+0,0,No DR,No DR,0.96654874
+0,0,No DR,No DR,0.9890788
+0,0,No DR,No DR,0.99994004
+2,1,Moderate,Mild,0.5476294
+2,2,Moderate,Moderate,0.8850316
+0,0,No DR,No DR,0.9938459
+1,2,Mild,Moderate,0.4998819
+0,0,No DR,No DR,0.965175
+4,4,Proliferative DR,Proliferative DR,0.5981862
+1,1,Mild,Mild,0.88441986
+1,1,Mild,Mild,0.80771625
+2,1,Moderate,Mild,0.62294364
+4,2,Proliferative DR,Moderate,0.5903699
+2,4,Moderate,Proliferative DR,0.36372587
+2,3,Moderate,Severe,0.7027265
+2,2,Moderate,Moderate,0.4236878
+0,0,No DR,No DR,0.99984646
+2,3,Moderate,Severe,0.57813025
+0,0,No DR,No DR,0.97443163
+2,2,Moderate,Moderate,0.58614063
+0,0,No DR,No DR,0.9842322
+2,1,Moderate,Mild,0.9688308
+2,2,Moderate,Moderate,0.42716864
+0,0,No DR,No DR,0.997412
+0,0,No DR,No DR,0.73303163
+0,0,No DR,No DR,0.96661526
+0,0,No DR,No DR,0.98274374
+1,1,Mild,Mild,0.88226116
+1,1,Mild,Mild,0.71491915
+2,2,Moderate,Moderate,0.7050639
+0,0,No DR,No DR,0.9967752
+2,4,Moderate,Proliferative DR,0.4669408
+0,0,No DR,No DR,0.7094551
+2,2,Moderate,Moderate,0.41197035
+1,2,Mild,Moderate,0.55873877
+0,0,No DR,No DR,0.9958112
+0,0,No DR,No DR,0.9743906
+0,0,No DR,No DR,0.9916393
+2,3,Moderate,Severe,0.7559268
+0,0,No DR,No DR,0.9925808
+2,2,Moderate,Moderate,0.45597616
+2,2,Moderate,Moderate,0.54190964
+2,1,Moderate,Mild,0.9331501
+2,2,Moderate,Moderate,0.515431
+0,0,No DR,No DR,0.9434314
+2,1,Moderate,Mild,0.79213065
+2,2,Moderate,Moderate,0.6392542
+2,2,Moderate,Moderate,0.67796546
+0,0,No DR,No DR,0.98299617
+3,4,Severe,Proliferative DR,0.5526298
+2,1,Moderate,Mild,0.56191385
+0,0,No DR,No DR,0.98008657
+0,0,No DR,No DR,0.9654528
+0,0,No DR,No DR,0.97295177
+0,0,No DR,No DR,0.99995255
+2,2,Moderate,Moderate,0.4972623
+2,2,Moderate,Moderate,0.4822608
+0,0,No DR,No DR,0.7075014
+2,2,Moderate,Moderate,0.42733136
+2,3,Moderate,Severe,0.6409913
+0,0,No DR,No DR,0.9878136
+3,3,Severe,Severe,0.60548925
+0,0,No DR,No DR,0.9212897
+1,1,Mild,Mild,0.6545254
+2,3,Moderate,Severe,0.36476776
+0,0,No DR,No DR,0.8483261
+4,2,Proliferative DR,Moderate,0.641284
+3,3,Severe,Severe,0.7396369
+0,0,No DR,No DR,0.973559
+0,0,No DR,No DR,0.969724
+0,0,No DR,No DR,0.9898425
+0,0,No DR,No DR,0.9674518
+3,2,Severe,Moderate,0.76401156
+2,1,Moderate,Mild,0.5704049
+0,0,No DR,No DR,0.99938107
+4,2,Proliferative DR,Moderate,0.60526645
+0,0,No DR,No DR,0.999617
+0,0,No DR,No DR,0.98649
+0,0,No DR,No DR,0.899315
+4,4,Proliferative DR,Proliferative DR,0.37660918
+3,4,Severe,Proliferative DR,0.34135762
+4,3,Proliferative DR,Severe,0.8179392
+2,2,Moderate,Moderate,0.6092035
+1,1,Mild,Mild,0.6866228
+0,0,No DR,No DR,0.98362803
+2,3,Moderate,Severe,0.7106933
+0,0,No DR,No DR,0.99226767
+0,0,No DR,No DR,0.99389946
+0,0,No DR,No DR,0.9998286
+0,0,No DR,No DR,0.9920021
+0,0,No DR,No DR,0.9870619
+2,2,Moderate,Moderate,0.65758216
+1,1,Mild,Mild,0.9248082
+0,0,No DR,No DR,0.9967474
+2,1,Moderate,Mild,0.46254474
+2,3,Moderate,Severe,0.46552047
+2,2,Moderate,Moderate,0.5942979
+0,0,No DR,No DR,0.79549617
+0,0,No DR,No DR,0.712252
+0,0,No DR,No DR,0.9998727
+0,0,No DR,No DR,0.9880924
+4,3,Proliferative DR,Severe,0.8142038
+0,0,No DR,No DR,0.99991286
+2,3,Moderate,Severe,0.44959247
+0,0,No DR,No DR,0.98685247
+0,0,No DR,No DR,0.99986064
+2,2,Moderate,Moderate,0.6757284
+1,1,Mild,Mild,0.74292207
+0,0,No DR,No DR,0.96661
+0,0,No DR,No DR,0.9584273
+0,0,No DR,No DR,0.9994154
+0,0,No DR,No DR,0.8854754
+2,3,Moderate,Severe,0.51901436
+2,3,Moderate,Severe,0.6360548
+0,0,No DR,No DR,0.9986665
+2,2,Moderate,Moderate,0.5284682
+2,2,Moderate,Moderate,0.49540538
+3,3,Severe,Severe,0.5273543
+0,0,No DR,No DR,0.8831002
+3,3,Severe,Severe,0.50890076
+2,1,Moderate,Mild,0.49470916
+1,1,Mild,Mild,0.47214645
+0,0,No DR,No DR,0.7690902
+2,2,Moderate,Moderate,0.5944671
+2,2,Moderate,Moderate,0.4526369
+1,1,Mild,Mild,0.9258039
+0,0,No DR,No DR,0.994173
+0,0,No DR,No DR,0.5655241
+1,1,Mild,Mild,0.9258039
+4,4,Proliferative DR,Proliferative DR,0.75019014
+1,1,Mild,Mild,0.8908294
+0,0,No DR,No DR,0.82805014
+0,0,No DR,No DR,0.98040867
+2,2,Moderate,Moderate,0.7314948
+0,0,No DR,No DR,0.9564089
+2,2,Moderate,Moderate,0.5787224
+4,4,Proliferative DR,Proliferative DR,0.753141
+4,2,Proliferative DR,Moderate,0.37416545
+3,3,Severe,Severe,0.5457822
+0,0,No DR,No DR,0.8009548
+2,1,Moderate,Mild,0.49888977
+0,0,No DR,No DR,0.8331706
