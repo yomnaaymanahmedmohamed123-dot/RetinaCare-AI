@@ -1,0 +1,15 @@
+{
+  "selected_by": "highest validation macro-F1 over all B0 and B3 experiments, ties broken by lower validation loss (test set not used)",
+  "family": "EfficientNetB0",
+  "input_size": 224,
+  "preprocessing": "resized",
+  "name": "e4_resized_ft50",
+  "changes": "Head 8 epochs then fine-tune last 50 layers, lr 3e-5",
+  "val_loss": 0.5801082849502563,
+  "val_accuracy": 0.7868852459016393,
+  "val_macro_f1": 0.6596666504471786,
+  "val_qwk": 0.8744218378204957,
+  "val_skip_grade_errors": 22,
+  "source_checkpoint": "experiments\\e4_resized_ft50.keras",
+  "saved_as": "APTOS_Best_Checkpoint.keras"
+}
