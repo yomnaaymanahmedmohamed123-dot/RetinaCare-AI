@@ -1,0 +1,7 @@
+,validation,validation,validation,validation,test,test,test,test
+,precision,recall,f1-score,support,precision,recall,f1-score,support
+No DR,0.9883,0.9826,0.9854,172.0,0.9848,0.9749,0.9798,199.0
+Mild,0.5769,0.75,0.6522,40.0,0.4565,0.7,0.5526,30.0
+Moderate,0.7531,0.5865,0.6595,104.0,0.7143,0.6322,0.6707,87.0
+Severe,0.3889,0.6364,0.4828,22.0,0.3333,0.5882,0.4255,17.0
+Proliferative DR,0.5385,0.5,0.5185,28.0,0.6875,0.3333,0.449,33.0

@@ -1,0 +1,43 @@
+{
+  "total_images": 3662,
+  "unique_images_by_content": 3534,
+  "split_counts": {
+    "train": 2930,
+    "val": 366,
+    "test": 366
+  },
+  "class_counts_whole_dataset": {
+    "0": 1805,
+    "1": 370,
+    "2": 999,
+    "3": 193,
+    "4": 295
+  },
+  "verification": {
+    "images_verified_ok": 3662,
+    "missing_files": 0,
+    "corrupt_files": 0,
+    "bad_labels": 0,
+    "duplicate_image_ids": 0,
+    "id_leakage": 0
+  },
+  "duplicates": {
+    "groups": 123,
+    "images_involved": 251,
+    "extra_copies": 128,
+    "label_conflict_groups": 30
+  },
+  "leakage": {
+    "groups": 46,
+    "by_combo": {
+      "train+val": 22,
+      "test+train": 22,
+      "test+val": 2
+    },
+    "test_images_also_in_train": 22,
+    "test_leaked_total": 24,
+    "val_leaked_total": 24
+  },
+  "verdict": "PROBLEM FOUND - reported to team 2026-12-01, no resplitting done",
+  "source": "master_dataset_full.csv from script 01 run on Fatma laptop 2026-12-01 23:24"
+}
