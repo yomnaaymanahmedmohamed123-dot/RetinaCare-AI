@@ -1,7 +1,0 @@
-,brightness,brightness,contrast,contrast,sharpness,sharpness
-,mean,std,mean,std,mean,std
-method,,,,,,
-AREA,48.4813,15.5088,41.1836,9.8708,149.0195,81.0868
-CUBIC,48.4887,15.5082,41.2925,9.8863,284.422,132.8605
-LANCZOS4,48.4907,15.5084,41.2928,9.8866,282.5797,131.8643
-LINEAR,48.4244,15.5009,41.24,9.8889,269.2739,129.1466

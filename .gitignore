@@ -264,3 +264,19 @@ checkpoints/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Generated datasets and experiment outputs
+Image_Processing/results/processed/
+Image_Processing/results/quality_control/
+Image_Processing/results/experiments/
+Image_Processing/results/*.png
+Image_Processing/results/*.jpg
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Temporary files
+.ipynb_checkpoints/
