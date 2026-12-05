@@ -1,0 +1,16 @@
+{
+    "sample_images": 25,
+    "methods": [
+        "AREA",
+        "LINEAR",
+        "CUBIC",
+        "LANCZOS4"
+    ],
+    "total_runs": 100,
+    "target_size": [
+        224,
+        224
+    ],
+    "source": "Original training images",
+    "validation": "PASSED"
+}
