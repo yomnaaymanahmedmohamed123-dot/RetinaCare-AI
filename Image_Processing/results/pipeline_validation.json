@@ -1,0 +1,23 @@
+{
+    "train": {
+        "resized_count": 2930,
+        "clahe_count": 2930,
+        "matching_ids": 2930,
+        "sample_images_tested": 10,
+        "status": "PASSED"
+    },
+    "validation": {
+        "resized_count": 366,
+        "clahe_count": 366,
+        "matching_ids": 366,
+        "sample_images_tested": 10,
+        "status": "PASSED"
+    },
+    "test": {
+        "resized_count": 366,
+        "clahe_count": 366,
+        "matching_ids": 366,
+        "sample_images_tested": 10,
+        "status": "PASSED"
+    }
+}

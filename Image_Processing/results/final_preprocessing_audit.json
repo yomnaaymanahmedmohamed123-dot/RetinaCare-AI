@@ -1,0 +1,33 @@
+{
+    "train": {
+        "expected": 2930,
+        "resized_count": 2930,
+        "clahe_count": 2930,
+        "matching_ids": true,
+        "resized_valid": 2930,
+        "clahe_valid": 2930,
+        "errors": [],
+        "status": "PASS"
+    },
+    "validation": {
+        "expected": 366,
+        "resized_count": 366,
+        "clahe_count": 366,
+        "matching_ids": true,
+        "resized_valid": 366,
+        "clahe_valid": 366,
+        "errors": [],
+        "status": "PASS"
+    },
+    "test": {
+        "expected": 366,
+        "resized_count": 366,
+        "clahe_count": 366,
+        "matching_ids": true,
+        "resized_valid": 366,
+        "clahe_valid": 366,
+        "errors": [],
+        "status": "PASS"
+    },
+    "overall_status": "PASS"
+}

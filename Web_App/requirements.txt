@@ -1,0 +1,7 @@
+streamlit>=1.40
+numpy
+pandas
+Pillow
+opencv-python-headless
+matplotlib
+tensorflow>=2.15

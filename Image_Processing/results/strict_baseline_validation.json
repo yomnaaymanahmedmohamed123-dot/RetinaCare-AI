@@ -1,0 +1,122 @@
+{
+    "dataset": "APTOS 2019",
+    "expected_total": 3662,
+    "splits": {
+        "train": {
+            "resized": {
+                "expected_count": 2930,
+                "actual_count": 2930,
+                "tested_images": 2930,
+                "shape": [
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "uint8",
+                "normalized_dtype": "float32",
+                "normalization_range": [
+                    0.0,
+                    1.0
+                ],
+                "errors": [],
+                "status": "PASSED"
+            },
+            "clahe": {
+                "expected_count": 2930,
+                "actual_count": 2930,
+                "tested_images": 2930,
+                "shape": [
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "uint8",
+                "normalized_dtype": "float32",
+                "normalization_range": [
+                    0.0,
+                    1.0
+                ],
+                "errors": [],
+                "status": "PASSED"
+            }
+        },
+        "validation": {
+            "resized": {
+                "expected_count": 366,
+                "actual_count": 366,
+                "tested_images": 366,
+                "shape": [
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "uint8",
+                "normalized_dtype": "float32",
+                "normalization_range": [
+                    0.0,
+                    1.0
+                ],
+                "errors": [],
+                "status": "PASSED"
+            },
+            "clahe": {
+                "expected_count": 366,
+                "actual_count": 366,
+                "tested_images": 366,
+                "shape": [
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "uint8",
+                "normalized_dtype": "float32",
+                "normalization_range": [
+                    0.0,
+                    1.0
+                ],
+                "errors": [],
+                "status": "PASSED"
+            }
+        },
+        "test": {
+            "resized": {
+                "expected_count": 366,
+                "actual_count": 366,
+                "tested_images": 366,
+                "shape": [
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "uint8",
+                "normalized_dtype": "float32",
+                "normalization_range": [
+                    0.0,
+                    1.0
+                ],
+                "errors": [],
+                "status": "PASSED"
+            },
+            "clahe": {
+                "expected_count": 366,
+                "actual_count": 366,
+                "tested_images": 366,
+                "shape": [
+                    224,
+                    224,
+                    3
+                ],
+                "dtype": "uint8",
+                "normalized_dtype": "float32",
+                "normalization_range": [
+                    0.0,
+                    1.0
+                ],
+                "errors": [],
+                "status": "PASSED"
+            }
+        }
+    },
+    "passed": true,
+    "total_images": 3662
+}

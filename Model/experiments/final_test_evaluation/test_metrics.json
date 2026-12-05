@@ -1,0 +1,13 @@
+{
+  "model": "e4_resized_ft50",
+  "family": "EfficientNetB0",
+  "evaluation": "final test set, evaluated once",
+  "test_samples": 366,
+  "accuracy": 0.7950819672131147,
+  "macro_precision": 0.6352824720707086,
+  "macro_recall": 0.6457253814712509,
+  "macro_f1": 0.6155345545585547,
+  "weighted_f1": 0.797712494449749,
+  "qwk": 0.8546678969330561,
+  "skip_grade_errors": 18
+}

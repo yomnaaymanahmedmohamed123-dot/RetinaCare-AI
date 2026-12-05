@@ -1,0 +1,98 @@
+{
+    "train": {
+        "resized": {
+            "image_count": 2930,
+            "image_ids": 2930,
+            "shape": [
+                224,
+                224,
+                3
+            ],
+            "dtype": "float32",
+            "normalization_range": [
+                0.0,
+                1.0
+            ],
+            "status": "PASSED"
+        },
+        "clahe": {
+            "image_count": 2930,
+            "image_ids": 2930,
+            "shape": [
+                224,
+                224,
+                3
+            ],
+            "dtype": "float32",
+            "normalization_range": [
+                0.0,
+                1.0
+            ],
+            "status": "PASSED"
+        }
+    },
+    "validation": {
+        "resized": {
+            "image_count": 366,
+            "image_ids": 366,
+            "shape": [
+                224,
+                224,
+                3
+            ],
+            "dtype": "float32",
+            "normalization_range": [
+                0.0,
+                1.0
+            ],
+            "status": "PASSED"
+        },
+        "clahe": {
+            "image_count": 366,
+            "image_ids": 366,
+            "shape": [
+                224,
+                224,
+                3
+            ],
+            "dtype": "float32",
+            "normalization_range": [
+                0.0,
+                1.0
+            ],
+            "status": "PASSED"
+        }
+    },
+    "test": {
+        "resized": {
+            "image_count": 366,
+            "image_ids": 366,
+            "shape": [
+                224,
+                224,
+                3
+            ],
+            "dtype": "float32",
+            "normalization_range": [
+                0.0,
+                1.0
+            ],
+            "status": "PASSED"
+        },
+        "clahe": {
+            "image_count": 366,
+            "image_ids": 366,
+            "shape": [
+                224,
+                224,
+                3
+            ],
+            "dtype": "float32",
+            "normalization_range": [
+                0.0,
+                1.0
+            ],
+            "status": "PASSED"
+        }
+    }
+}

@@ -1,0 +1,5 @@
+,brightness,brightness,contrast,contrast,sharpness,sharpness,entropy,entropy
+,mean,std,mean,std,mean,std,mean,std
+selected_method,,,,,,,,
+clahe,55.6199,17.3073,42.397,5.0829,278.2141,116.314,5.0871,0.73
+original,59.0128,12.6359,52.0965,9.2241,237.8337,91.1993,4.7538,0.692

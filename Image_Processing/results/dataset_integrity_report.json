@@ -1,0 +1,64 @@
+{
+    "dataset": "APTOS 2019",
+    "splits": {
+        "train": {
+            "csv_rows": 2930,
+            "image_files": 2930,
+            "expected_images": 2930,
+            "missing_ids": [],
+            "extra_ids": [],
+            "duplicate_csv_ids": [],
+            "duplicate_image_ids": [],
+            "corrupted_images": [],
+            "checks": {
+                "expected_count": true,
+                "ids_match": true,
+                "csv_ids_unique": true,
+                "image_ids_unique": true,
+                "images_valid": true,
+                "diagnosis_labels_valid": true
+            },
+            "status": "PASSED"
+        },
+        "validation": {
+            "csv_rows": 366,
+            "image_files": 366,
+            "expected_images": 366,
+            "missing_ids": [],
+            "extra_ids": [],
+            "duplicate_csv_ids": [],
+            "duplicate_image_ids": [],
+            "corrupted_images": [],
+            "checks": {
+                "expected_count": true,
+                "ids_match": true,
+                "csv_ids_unique": true,
+                "image_ids_unique": true,
+                "images_valid": true,
+                "diagnosis_labels_valid": true
+            },
+            "status": "PASSED"
+        },
+        "test": {
+            "csv_rows": 366,
+            "image_files": 366,
+            "expected_images": 366,
+            "missing_ids": [],
+            "extra_ids": [],
+            "duplicate_csv_ids": [],
+            "duplicate_image_ids": [],
+            "corrupted_images": [],
+            "checks": {
+                "expected_count": true,
+                "ids_match": true,
+                "csv_ids_unique": true,
+                "image_ids_unique": true,
+                "images_valid": true,
+                "diagnosis_labels_valid": true
+            },
+            "status": "PASSED"
+        }
+    },
+    "passed": true,
+    "total_images": 3662
+}

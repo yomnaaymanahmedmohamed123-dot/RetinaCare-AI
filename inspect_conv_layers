@@ -1,0 +1,21 @@
+import tensorflow as tf
+
+def inspect_conv_layers(model, prefix=""):
+    for layer in model.layers:
+
+        if isinstance(layer, tf.keras.layers.Conv2D):
+            print(
+                prefix,
+                layer.name,
+                layer.output.shape
+            )
+
+        elif isinstance(layer, tf.keras.Model):
+            print("\nNested model:", layer.name)
+
+            inspect_conv_layers(
+                layer,
+                prefix=prefix + layer.name + "/"
+            )
+
+inspect_conv_layers(model)

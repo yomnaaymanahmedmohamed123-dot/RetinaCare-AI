@@ -1,0 +1,83 @@
+{
+    "dataset": "APTOS 2019",
+    "total_images": 3662,
+    "splits": {
+        "train": {
+            "csv_rows": 2930,
+            "image_files": 2930,
+            "valid_images": 2930,
+            "missing_images": 0,
+            "extra_images": 0,
+            "class_distribution": {
+                "No DR": 1434,
+                "Moderate": 808,
+                "Mild": 300,
+                "Proliferative DR": 234,
+                "Severe": 154
+            },
+            "image_dimensions": {
+                "min_width": 474,
+                "max_width": 4288,
+                "min_height": 358,
+                "max_height": 2848
+            }
+        },
+        "validation": {
+            "csv_rows": 366,
+            "image_files": 366,
+            "valid_images": 366,
+            "missing_images": 0,
+            "extra_images": 0,
+            "class_distribution": {
+                "No DR": 172,
+                "Moderate": 104,
+                "Mild": 40,
+                "Proliferative DR": 28,
+                "Severe": 22
+            },
+            "image_dimensions": {
+                "min_width": 640,
+                "max_width": 4288,
+                "min_height": 480,
+                "max_height": 2848
+            }
+        },
+        "test": {
+            "csv_rows": 366,
+            "image_files": 366,
+            "valid_images": 366,
+            "missing_images": 0,
+            "extra_images": 0,
+            "class_distribution": {
+                "No DR": 199,
+                "Moderate": 87,
+                "Proliferative DR": 33,
+                "Mild": 30,
+                "Severe": 17
+            },
+            "image_dimensions": {
+                "min_width": 640,
+                "max_width": 4288,
+                "min_height": 480,
+                "max_height": 2848
+            }
+        }
+    },
+    "corrupted_images": [],
+    "missing_images": {
+        "train": [],
+        "validation": [],
+        "test": []
+    },
+    "duplicate_image_ids": {},
+    "image_modes": {
+        "RGB": 3662
+    },
+    "dimension_statistics": {
+        "minimum_width": 474,
+        "maximum_width": 4288,
+        "minimum_height": 358,
+        "maximum_height": 2848
+    },
+    "total_corrupted_images": 0
+}

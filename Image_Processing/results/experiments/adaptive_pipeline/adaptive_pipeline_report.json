@@ -1,0 +1,19 @@
+{
+    "split_used": "train",
+    "sample_images": 50,
+    "contrast_threshold": 41.558825847048084,
+    "threshold_source": "median of training sample only",
+    "selected_methods": {
+        "original": 25,
+        "clahe": 25
+    },
+    "expected_rows": 50,
+    "actual_rows": 50,
+    "missing_values": 0,
+    "image_shape": [
+        224,
+        224,
+        3
+    ],
+    "status": "PASSED"
+}

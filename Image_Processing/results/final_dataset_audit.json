@@ -1,0 +1,105 @@
+{
+    "train": {
+        "csv_rows": 2930,
+        "unique_ids": 2930,
+        "duplicate_csv_ids": 0,
+        "original_images_found": 2930,
+        "missing_original_images": [],
+        "classes": {
+            "0": 1434,
+            "1": 300,
+            "2": 808,
+            "3": 154,
+            "4": 234
+        },
+        "processed": {
+            "resized": {
+                "file_count": 2930,
+                "missing_count": 0,
+                "extra_count": 0,
+                "invalid_count": 0,
+                "valid_images_tested": 2930,
+                "status": "PASSED"
+            },
+            "clahe": {
+                "file_count": 2930,
+                "missing_count": 0,
+                "extra_count": 0,
+                "invalid_count": 0,
+                "valid_images_tested": 2930,
+                "status": "PASSED"
+            }
+        }
+    },
+    "validation": {
+        "csv_rows": 366,
+        "unique_ids": 366,
+        "duplicate_csv_ids": 0,
+        "original_images_found": 366,
+        "missing_original_images": [],
+        "classes": {
+            "0": 172,
+            "1": 40,
+            "2": 104,
+            "3": 22,
+            "4": 28
+        },
+        "processed": {
+            "resized": {
+                "file_count": 366,
+                "missing_count": 0,
+                "extra_count": 0,
+                "invalid_count": 0,
+                "valid_images_tested": 366,
+                "status": "PASSED"
+            },
+            "clahe": {
+                "file_count": 366,
+                "missing_count": 0,
+                "extra_count": 0,
+                "invalid_count": 0,
+                "valid_images_tested": 366,
+                "status": "PASSED"
+            }
+        }
+    },
+    "test": {
+        "csv_rows": 366,
+        "unique_ids": 366,
+        "duplicate_csv_ids": 0,
+        "original_images_found": 366,
+        "missing_original_images": [],
+        "classes": {
+            "0": 199,
+            "1": 30,
+            "2": 87,
+            "3": 17,
+            "4": 33
+        },
+        "processed": {
+            "resized": {
+                "file_count": 366,
+                "missing_count": 0,
+                "extra_count": 0,
+                "invalid_count": 0,
+                "valid_images_tested": 366,
+                "status": "PASSED"
+            },
+            "clahe": {
+                "file_count": 366,
+                "missing_count": 0,
+                "extra_count": 0,
+                "invalid_count": 0,
+                "valid_images_tested": 366,
+                "status": "PASSED"
+            }
+        }
+    },
+    "split_overlap": {
+        "train_vs_validation": 0,
+        "train_vs_test": 0,
+        "validation_vs_test": 0
+    },
+    "overall_status": "PASSED",
+    "issues": []
+}

@@ -1,0 +1,31 @@
+{
+    "total_source_rows": 7324,
+    "resized_images": 3662,
+    "clahe_images": 3662,
+    "paired_images": 3662,
+    "unmatched_images": 0,
+    "total_nan_cells": 3461,
+    "missing_raw_measurements": 0,
+    "undefined_percent_changes_due_to_zero_baseline": {
+        "brightness": 0,
+        "contrast": 0,
+        "black_pixel_ratio": 0,
+        "white_pixel_ratio": 3461,
+        "sharpness": 0
+    },
+    "unexpected_percent_change_nans": {
+        "brightness": 0,
+        "contrast": 0,
+        "black_pixel_ratio": 0,
+        "white_pixel_ratio": 0,
+        "sharpness": 0
+    },
+    "metrics_compared": [
+        "brightness",
+        "contrast",
+        "black_pixel_ratio",
+        "white_pixel_ratio",
+        "sharpness"
+    ],
+    "status": "PASSED"
+}
