@@ -712,9 +712,26 @@ elif page == "Model Prediction":
                     use_container_width=True,
                     hide_index=True,
                 )
-                st.bar_chart(
-                    probability_df.set_index("DR Grade")
+
+                fig_prob, ax_prob = plt.subplots(figsize=(7, 3))
+                sorted_df = probability_df.sort_values(
+                    "Probability (%)",
+                    ascending=True,
                 )
+                ax_prob.barh(
+                    sorted_df["DR Grade"],
+                    sorted_df["Probability (%)"],
+                    color="#0f766e",
+                )
+                ax_prob.set_xlabel("Probability (%)")
+                ax_prob.set_xlim(
+                    0,
+                    max(100, sorted_df["Probability (%)"].max() * 1.15),
+                )
+                ax_prob.grid(axis="x", linestyle="--", alpha=0.35)
+                st.pyplot(fig_prob, use_container_width=True)
+                plt.close(fig_prob)
+
                 st.caption(
                     "Probabilities represent the model's outputs, "
                     "not the confirmed probability that a patient has a disease."
