@@ -553,50 +553,158 @@ if page == "Home":
 elif page == "Hologram View":
     st.title("Hologram View")
     st.write(
-        "4-sided Pepper's Ghost pyramid projection from your current retinal pipeline."
+        "4-sided Pepper's Ghost pyramid projection calibrated for a 25 cm x 16 cm tablet."
     )
 
     if active_image is not None:
-        original, resized, arr, _ = prepare_image(active_image.copy())
+        _, resized, _, _ = prepare_image(active_image.copy())
 
-        source_options = {
-            "Resized Retinal (224x224)": resized,
-            "CLAHE Enhanced": (
-                apply_clahe(resized) if "apply_clahe" in globals() else resized
-            ),
-        }
-        if "gradcam_overlay" in st.session_state:
-            source_options["Grad-CAM Overlay"] = Image.fromarray(
-                st.session_state["gradcam_overlay"]
-            )
+        option_labels = [
+            "Resized Retinal (224x224)",
+            "CLAHE Enhanced",
+            "Grad-CAM Overlay",
+        ]
         if "vessel_overlay" in st.session_state:
-            source_options["Vessel Segmentation Overlay"] = Image.fromarray(
-                st.session_state["vessel_overlay"]
-            )
+            option_labels.append("Vessel Segmentation Overlay")
 
-        selected_label = st.selectbox(
-            "Select source from pipeline",
-            list(source_options.keys()),
+        selected_label = st.selectbox("Select source from pipeline", option_labels)
+
+        source_images = {}
+        for lbl in option_labels:
+            if lbl == "Resized Retinal (224x224)":
+                pil_src = resized
+            elif lbl == "CLAHE Enhanced":
+                pil_src = apply_clahe(resized) if "apply_clahe" in globals() else resized
+            elif lbl == "Grad-CAM Overlay":
+                with st.spinner("Preparing Grad-CAM projection..."):
+                    pil_src = _get_gradcam_pil(active_image)
+            else:
+                pil_src = Image.fromarray(st.session_state["vessel_overlay"])
+
+            buf_item = io.BytesIO()
+            build_hologram_quad(pil_src).save(buf_item, format="PNG")
+            source_images[lbl] = base64.b64encode(buf_item.getvalue()).decode("utf-8")
+
+        start_idx = option_labels.index(selected_label)
+        slides_json = json.dumps(
+            [
+                {
+                    "label": lbl,
+                    "src": f"data:image/png;base64,{source_images[lbl]}",
+                }
+                for lbl in option_labels
+            ]
         )
-        holo_img = build_hologram_quad(source_options[selected_label])
+        raw_png = base64.b64decode(source_images[selected_label])
 
-        st.image(
-            holo_img,
-            caption=f"Hologram Quad — {selected_label}",
-            use_container_width=False,
+        components.html(
+            f"""
+            <style>
+              .holo-box {{
+                background: #000000;
+                padding: 12px;
+                border-radius: 10px;
+                text-align: center;
+              }}
+              .holo-stage {{
+                position: relative;
+                width: 100%;
+                aspect-ratio: 25 / 16;
+                max-height: 76vh;
+                margin: 0 auto;
+                background: #000000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+              }}
+              .holo-stage img {{
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                background: #000000;
+              }}
+              .nav-arrow {{
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                background: rgba(20, 20, 20, 0.75);
+                color: #ffffff;
+                font-size: 20px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              }}
+              .nav-prev {{ left: 16px; }}
+              .nav-next {{ right: 16px; }}
+              .holo-fs-btn {{
+                margin-top: 10px;
+                padding: 8px 18px;
+                background: #0f766e;
+                color: #ffffff;
+                border: none;
+                border-radius: 6px;
+                font-size: 14px;
+                cursor: pointer;
+              }}
+              .holo-stage:fullscreen,
+              .holo-stage:-webkit-full-screen {{
+                width: 100vw;
+                height: 100vh;
+                max-height: 100vh;
+                aspect-ratio: auto;
+                background: #000000;
+              }}
+            </style>
+            <div class="holo-box">
+              <div id="holoStage" class="holo-stage">
+                <button class="nav-arrow nav-prev" type="button" onclick="stepSlide(-1)">&#8249;</button>
+                <img id="holoImg" src="" alt="Hologram Projection" />
+                <button class="nav-arrow nav-next" type="button" onclick="stepSlide(1)">&#8250;</button>
+              </div>
+              <button class="holo-fs-btn" type="button" onclick="goFullscreen()">
+                Full Screen (25 x 16 cm)
+              </button>
+              <div id="holoCaption" style="color:#e2e8f0;font-size:12px;margin-top:6px;"></div>
+            </div>
+            <script>
+              const slides = {slides_json};
+              let idx = {start_idx};
+              function renderSlide() {{
+                document.getElementById("holoImg").src = slides[idx].src;
+                document.getElementById("holoCaption").textContent = slides[idx].label;
+              }}
+              function stepSlide(delta) {{
+                idx = (idx + delta + slides.length) % slides.length;
+                renderSlide();
+              }}
+              function goFullscreen() {{
+                const el = document.getElementById("holoStage");
+                if (el.requestFullscreen) {{
+                  el.requestFullscreen();
+                }} else if (el.webkitRequestFullscreen) {{
+                  el.webkitRequestFullscreen();
+                }}
+              }}
+              renderSlide();
+            </script>
+            """,
+            height=560,
         )
 
-        buf = io.BytesIO()
-        holo_img.save(buf, format="PNG")
         st.download_button(
             label="Download Hologram PNG",
-            data=buf.getvalue(),
+            data=raw_png,
             file_name="retinacare_hologram.png",
             mime="image/png",
         )
     else:
         st.info("Upload a retinal image from the sidebar first.")
-
 # ------------------------- Image Processing -------------------------
 elif page == "Image Processing":
 
