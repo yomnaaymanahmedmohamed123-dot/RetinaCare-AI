@@ -2,6 +2,7 @@ from io import BytesIO
 from pathlib import Path
 import json
 import zipfile
+import io
 
 import cv2
 import numpy as np
@@ -11,6 +12,7 @@ import tensorflow as tf
 from PIL import Image, ImageOps
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+from PIL import ImageDraw
 
 # =========================================================
 # RetinaCare AI - Streamlit application
@@ -418,6 +420,7 @@ page = st.sidebar.radio(
         "Blood Vessel Segmentation",
         "Grad-CAM",
         "Patient Report",
+        "Hologram View",
     ],
 )
 st.sidebar.divider()
@@ -467,6 +470,45 @@ else:
     st.sidebar.info("Upload an image to activate the analysis pages.")
 
 
+
+def build_hologram_quad(
+    pil_img: Image.Image,
+    canvas_size: int = 900,
+    tile_size: int = 230,
+) -> Image.Image:
+    base = pil_img.convert("RGB").resize(
+        (tile_size, tile_size),
+        Image.Resampling.LANCZOS,
+    )
+
+    # Smooth circular mask so the retinal image looks clean on a black background
+    mask = Image.new("L", (tile_size, tile_size), 0)
+    draw = ImageDraw.Draw(mask)
+    draw.ellipse((4, 4, tile_size - 4, tile_size - 4), fill=255)
+
+    canvas = Image.new("RGB", (canvas_size, canvas_size), (0, 0, 0))
+    cx = (canvas_size - tile_size) // 2
+    margin = 24
+
+    # Top (0 deg - outward up)
+    top_img = base.rotate(0)
+    canvas.paste(top_img, (cx, margin), mask)
+
+    # Bottom (180 deg - outward down)
+    bot_img = base.rotate(180)
+    canvas.paste(bot_img, (cx, canvas_size - tile_size - margin), mask)
+
+    # Left (90 deg - outward left)
+    left_img = base.rotate(90)
+    canvas.paste(left_img, (margin, cx), mask)
+
+    # Right (270 deg - outward right)
+    right_img = base.rotate(270)
+    canvas.paste(right_img, (canvas_size - tile_size - margin, cx), mask)
+
+    return canvas
+
+
 # ------------------------- Home -------------------------
 if page == "Home":
     st.markdown("""
@@ -506,6 +548,54 @@ if page == "Home":
         "be used to diagnose, screen, or make treatment decisions."
     )
 
+
+# ------------------------- Hologram View -------------------------
+elif page == "Hologram View":
+    st.title("Hologram View")
+    st.write(
+        "4-sided Pepper's Ghost pyramid projection from your current retinal pipeline."
+    )
+
+    if active_image is not None:
+        original, resized, arr, _ = prepare_image(active_image.copy())
+
+        source_options = {
+            "Resized Retinal (224x224)": resized,
+            "CLAHE Enhanced": (
+                apply_clahe(resized) if "apply_clahe" in globals() else resized
+            ),
+        }
+        if "gradcam_overlay" in st.session_state:
+            source_options["Grad-CAM Overlay"] = Image.fromarray(
+                st.session_state["gradcam_overlay"]
+            )
+        if "vessel_overlay" in st.session_state:
+            source_options["Vessel Segmentation Overlay"] = Image.fromarray(
+                st.session_state["vessel_overlay"]
+            )
+
+        selected_label = st.selectbox(
+            "Select source from pipeline",
+            list(source_options.keys()),
+        )
+        holo_img = build_hologram_quad(source_options[selected_label])
+
+        st.image(
+            holo_img,
+            caption=f"Hologram Quad — {selected_label}",
+            use_container_width=False,
+        )
+
+        buf = io.BytesIO()
+        holo_img.save(buf, format="PNG")
+        st.download_button(
+            label="Download Hologram PNG",
+            data=buf.getvalue(),
+            file_name="retinacare_hologram.png",
+            mime="image/png",
+        )
+    else:
+        st.info("Upload a retinal image from the sidebar first.")
 
 # ------------------------- Image Processing -------------------------
 elif page == "Image Processing":
