@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import zipfile
 import io
+import base64
 
 import cv2
 import numpy as np
@@ -13,6 +14,7 @@ from PIL import Image, ImageOps
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from PIL import ImageDraw
+import streamlit.components.v1 as components
 
 # =========================================================
 # RetinaCare AI - Streamlit application
@@ -557,9 +559,10 @@ elif page == "Hologram View":
     )
 
     if active_image is not None:
-        _, resized, _, _ = prepare_image(active_image.copy())
+        original, resized, arr, _ = prepare_image(active_image.copy())
 
         option_labels = [
+            "Original Retinal",
             "Resized Retinal (224x224)",
             "CLAHE Enhanced",
             "Grad-CAM Overlay",
@@ -571,13 +574,23 @@ elif page == "Hologram View":
 
         source_images = {}
         for lbl in option_labels:
-            if lbl == "Resized Retinal (224x224)":
+            if lbl == "Original Retinal":
+                pil_src = original
+            elif lbl == "Resized Retinal (224x224)":
                 pil_src = resized
             elif lbl == "CLAHE Enhanced":
-                pil_src = apply_clahe(resized) if "apply_clahe" in globals() else resized
+                pil_src = (
+                    apply_clahe(resized) if "apply_clahe" in globals() else resized
+                )
             elif lbl == "Grad-CAM Overlay":
-                with st.spinner("Preparing Grad-CAM projection..."):
-                    pil_src = _get_gradcam_pil(active_image)
+                if "gradcam_overlay" in st.session_state:
+                    pil_src = Image.fromarray(st.session_state["gradcam_overlay"])
+                else:
+                    with st.spinner("Generating Grad-CAM for hologram projection..."):
+                        model = load_model()
+                        _, _, overlay = generate_gradcam(model, arr, resized)
+                        st.session_state["gradcam_overlay"] = overlay
+                        pil_src = Image.fromarray(overlay)
             else:
                 pil_src = Image.fromarray(st.session_state["vessel_overlay"])
 
@@ -634,11 +647,12 @@ elif page == "Hologram View":
                 border: 1px solid rgba(255, 255, 255, 0.25);
                 background: rgba(20, 20, 20, 0.75);
                 color: #ffffff;
-                font-size: 20px;
+                font-size: 22px;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                z-index: 5;
               }}
               .nav-prev {{ left: 16px; }}
               .nav-next {{ right: 16px; }}
@@ -705,6 +719,8 @@ elif page == "Hologram View":
         )
     else:
         st.info("Upload a retinal image from the sidebar first.")
+
+        
 # ------------------------- Image Processing -------------------------
 elif page == "Image Processing":
 
