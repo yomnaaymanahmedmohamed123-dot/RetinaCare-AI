@@ -630,7 +630,9 @@ def build_hologram_quad(
 if page == "Home":
     hero_b64 = load_hero_image_b64()
     hero_img_html = (
-        f'<img class="rc-hero-img" src="data:image/png;base64,{hero_b64}" alt="RetinaCare AI Eye" />'
+        f'<img class="rc-hero-img" src="data:image/png;base64,{hero_b64}" alt="RetinaCare AI Eye" '
+        f'style="max-width: 360px; width: 100%; height: auto; border-radius: 14px; '
+        f'object-fit: cover; box-shadow: 0 0 24px rgba(6, 28, 36, 0.9);" />'
         if hero_b64
         else ""
     )
