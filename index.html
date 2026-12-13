@@ -1,0 +1,947 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>HOLO AI | Interactive Hologram</title>
+  <style>
+    :root{color-scheme:dark;--cyan:#55d9ff;--blue:#269bd2;--panel:#0d1728;--muted:#91a9c5}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 18%,#17365a 0%,#0b1729 48%,#050a12 100%);color:#edf5ff;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:22px;overflow-x:hidden}
+    .shell{width:min(1120px,100%);min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;background:linear-gradient(145deg,#0e1c30ed,#081321f2);border:1px solid #294763;border-radius:26px;padding:22px;box-shadow:0 25px 90px #0009,inset 0 0 35px #1b7aa00b;position:relative;overflow:hidden}
+    .shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#55d9ff08 48%,transparent 70%)}
+    .avatar-panel{position:relative;min-height:590px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#143453 0%,#0b1b2e 55%,#07111e 100%);border:1px solid #285273;border-radius:20px;overflow:hidden}
+    .avatar-panel:before,.avatar-panel:after{content:"";position:absolute;width:76%;height:76%;border:1px solid #51d5ff25;border-radius:50%;box-shadow:0 0 32px #20b8ef12,inset 0 0 35px #20b8ef0b;pointer-events:none}
+    .avatar-panel:after{width:88%;height:88%;border-color:#51d5ff12}
+    .portrait{width:min(100%,540px);aspect-ratio:1/1;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 18px #2cc8ff25)}
+    .portrait img{width:100%;height:100%;object-fit:contain;display:block}
+    .mouth{position:absolute;left:43.4%;top:45.8%;width:14.6%;height:0;opacity:0;background:radial-gradient(ellipse at 50% 20%,#401b20 0%,#17090d 70%);border:1px solid #a64b4c;border-radius:50% 50% 48% 48%;transform:translateY(1px) scaleX(.9);transform-origin:center;box-shadow:0 0 5px #ff8b8b55;pointer-events:none;will-change:height,transform,opacity}
+    .portrait.speaking .mouth{opacity:.96}
+    .holo-base{position:absolute;bottom:31px;width:58%;height:15px;border:1px solid #4ad7ff8a;border-radius:50%;box-shadow:0 0 20px #28caff70,0 0 55px #1685c655;z-index:2}
+    .holo-base:after{content:"";position:absolute;inset:4px 18%;border-radius:50%;background:#39caff36;filter:blur(6px)}
+    .status{position:absolute;bottom:56px;z-index:3;color:#8ce5ff;font-size:13px;text-shadow:0 0 12px #42cfff88}
+    .chat{display:flex;flex-direction:column;min-height:590px;position:relative;z-index:1}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#54dfff,#1688c8);display:grid;place-items:center;color:#04111d;font-size:20px;font-weight:bold;box-shadow:0 0 22px #28c8ff40}
+    h1{font-size:25px;margin:0}
+    .sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.7}
+    #messages{flex:1;overflow-y:auto;max-height:455px;min-height:300px;display:flex;flex-direction:column;gap:12px;padding:4px 3px 12px;scroll-behavior:smooth}
+    #messages::-webkit-scrollbar{width:5px}
+    #messages::-webkit-scrollbar-thumb{background:#315675;border-radius:10px}
+    .bubble{padding:13px 15px;border-radius:15px;line-height:1.85;background:#172943;border:1px solid #29415e;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+    .user{background:#123d5a;align-self:flex-start;max-width:92%;border-color:#24668b}
+    .bot{align-self:stretch;background:#101f33}
+    .typing{color:#8ccde7;font-size:13px;padding:5px 10px}
+    .controls{display:flex;gap:8px;margin-top:12px;align-items:center}
+    input{min-width:0;flex:1;background:#081321;border:1px solid #35516e;color:white;padding:14px;border-radius:12px;font-size:15px;outline:none}
+    input:focus{border-color:#4acfff;box-shadow:0 0 0 3px #39c8ff17}
+    button{border:0;border-radius:12px;min-height:46px;padding:0 16px;background:linear-gradient(135deg,#55dfff,#269bd2);color:#04111d;font-weight:bold;cursor:pointer;transition:transform .15s,filter .15s}
+    button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    button:disabled{opacity:.48;cursor:wait;transform:none}
+    .icon-btn{width:46px;min-width:46px;padding:0;font-size:18px;background:#18334c;color:#9ce8ff;border:1px solid #315c7c}
+    .icon-btn.recording{background:#7f2637;color:white;box-shadow:0 0 0 5px #f04e6b22;animation:pulse 1s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 9px #f04e6b08}}
+    .hint{color:#7891ad;font-size:11px;margin-top:10px;line-height:1.7}
+    .tools{display:flex;align-items:center;justify-content:space-between;margin-top:9px;color:#7891ad;font-size:11px}
+    .clear{background:transparent;color:#91aac3;border:1px solid #29415e;min-height:32px;padding:0 10px;font-size:11px}
+    .error{color:#ffb4bd}
+    .audio-note{font-size:11px;color:#8fb4c8;margin-top:6px}
+
+    .retina-section{grid-column:1/-1;position:relative;z-index:1;background:linear-gradient(145deg,#10243a,#0a1728);border:1px solid #285273;border-radius:20px;padding:22px;margin-top:2px}
+    .retina-heading{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+    .retina-icon{width:42px;height:42px;border-radius:13px;background:#123b55;color:#66ddff;display:grid;place-items:center;font-size:22px;border:1px solid #286487}
+    .retina-heading h2{font-size:21px;margin:0}
+    .retina-subtitle{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 18px}
+    .retina-upload-area{border:1px dashed #39718f;background:#091827;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .retina-file-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:11px;background:#173c57;color:#a7eaff;border:1px solid #367397;font-size:13px;font-weight:bold;cursor:pointer}
+    #retinaFile{display:none}
+    #retinaFileName{font-size:12px;color:#91a9c5;overflow-wrap:anywhere}
+    .retina-preview-wrap{display:none;margin-top:16px;text-align:center}
+    #retinaPreview{max-width:100%;max-height:320px;object-fit:contain;border-radius:14px;border:1px solid #315675;background:#06101c}
+    .retina-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+    .retina-secondary{background:#18334c;color:#a8eaff;border:1px solid #315c7c}
+    .retina-message{font-size:13px;color:#8fdfff;margin-top:13px;line-height:1.8;white-space:pre-wrap}
+    .retina-message.error{color:#ffb4bd}
+    .retina-results{display:none;margin-top:20px;border-top:1px solid #294763;padding-top:20px}
+    .result-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .result-card{background:#0a1929;border:1px solid #294763;border-radius:15px;padding:16px;min-width:0}
+    .result-label{font-size:12px;color:#8caac5;margin-bottom:10px}
+    .result-value{font-size:21px;font-weight:bold;color:#65dcff;overflow-wrap:anywhere}
+    .result-small{font-size:12px;color:#9cb2c9;margin-top:7px}
+    .probability-title{font-size:15px;margin:20px 0 12px}
+    .probability-row{margin:12px 0}
+    .probability-info{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#c4d9ec;margin-bottom:6px}
+    .probability-track{height:9px;border-radius:20px;background:#1b3047;overflow:hidden}
+    .probability-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#269bd2,#55dfff);width:0;transition:width .5s}
+    .gradcam-wrap{margin-top:20px}
+    .gradcam-wrap h3{font-size:15px;margin-bottom:10px}
+    #gradcamImage{display:block;max-width:100%;max-height:400px;object-fit:contain;border-radius:14px;border:1px solid #315675;background:#06101c}
+    .retina-disclaimer{font-size:11px;color:#91a9c5;line-height:1.8;margin-top:16px;padding:11px 13px;border-radius:10px;background:#13263a}
+    .retina-explain{margin-top:15px}
+    @media(max-width:800px){
+      body{padding:10px}
+      .shell{grid-template-columns:1fr;padding:12px;gap:12px}
+      .avatar-panel{min-height:360px;order:0}
+      .portrait{width:min(100%,380px)}
+      .holo-base{bottom:24px}
+      .status{bottom:44px}
+      .chat{min-height:520px}
+      .sub{margin-bottom:10px}
+      #messages{max-height:340px}
+      .retina-section{grid-column:1;padding:15px}
+    }
+    @media(max-width:480px){
+      .result-top{grid-template-columns:1fr}
+      .retina-upload-area{align-items:flex-start}
+      .retina-heading h2{font-size:18px}
+      .controls{gap:5px}
+      .controls input{padding:12px;font-size:13px}
+      .controls button{padding:0 11px}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="avatar-panel" aria-label="الشخصية الهولوجرامية">
+      <div class="portrait" id="portrait">
+        <img src="/assets/avatar.png" alt="HOLO AI avatar">
+        <div class="mouth" id="mouth"></div>
+      </div>
+      <div class="holo-base"></div>
+      <div class="status" id="status">● جاهز للمحادثة</div>
+    </section>
+
+    <section class="chat">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <h1>HOLO AI</h1>
+      </div>
+
+      <div class="sub">مساعدك الذكي التفاعلي — اكتب سؤالك أو اضغط على الميكروفون واتكلم معاه.</div>
+
+      <div id="messages" aria-live="polite">
+        <div class="bubble bot">أهلًا بيك! أنا HOLO AI. اسألني كتابة أو بالصوت، وهرد عليك بصوت الشخصية.</div>
+      </div>
+
+      <form class="controls" id="form">
+        <input id="message" placeholder="اكتب سؤالك هنا..." autocomplete="off" maxlength="2000">
+        <button class="icon-btn" id="mic" type="button" title="ابدأ التحدث" aria-label="الميكروفون">🎙</button>
+        <button id="send" type="submit">إرسال</button>
+      </form>
+
+      <div class="tools">
+        <span id="micHint">الميكروفون يعمل على Chrome وEdge.</span>
+        <button class="clear" id="clear" type="button">مسح المحادثة</button>
+      </div>
+
+      <div class="hint">الصوت المُنشأ يعتمد على التسجيل المرجعي الموجود في assets/voice_reference.ogg. اسمح باستخدام الميكروفون عند طلبه.</div>
+      <audio id="player" preload="auto"></audio>
+    </section>
+
+    <section class="retina-section">
+      <div class="retina-heading">
+        <div class="retina-icon">👁</div>
+        <h2>RetinaCare AI</h2>
+      </div>
+
+      <p class="retina-subtitle">
+        ارفع صورة لقاع العين لتحليلها باستخدام نموذج الذكاء الاصطناعي،
+        مع عرض الفئة المتوقعة وخريطة Grad-CAM للمناطق المؤثرة في التنبؤ.
+      </p>
+
+      <div class="retina-upload-area">
+        <label class="retina-file-label" for="retinaFile">📁 اختر صورة الشبكية</label>
+        <input id="retinaFile" type="file" accept="image/*">
+        <span id="retinaFileName">لم يتم اختيار صورة بعد</span>
+      </div>
+
+      <div class="retina-preview-wrap" id="retinaPreviewWrap">
+        <img id="retinaPreview" alt="معاينة صورة الشبكية">
+      </div>
+
+      <div class="retina-actions">
+        <button type="button" id="retinaAnalyze">تحليل الصورة</button>
+        <button type="button" id="retinaReset" class="retina-secondary">مسح الصورة والنتيجة</button>
+      </div>
+
+      <div id="retinaMessage" class="retina-message" aria-live="polite"></div>
+
+      <div class="retina-results" id="retinaResults">
+        <div class="result-top">
+          <div class="result-card">
+            <div class="result-label">الفئة المتوقعة</div>
+            <div class="result-value" id="predictedClass">—</div>
+            <div class="result-small">نتيجة تصنيف النموذج</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">ثقة النموذج</div>
+            <div class="result-value" id="predictionConfidence">—</div>
+            <div class="result-small">Model confidence وليست احتمالًا طبيًا مؤكدًا</div>
+          </div>
+        </div>
+
+        <h3 class="probability-title">توزيع درجات النموذج على الفئات</h3>
+        <div id="probabilities"></div>
+
+        <div class="gradcam-wrap">
+          <h3>Grad-CAM — المناطق المؤثرة في التنبؤ</h3>
+          <img id="gradcamImage" alt="Grad-CAM visualization">
+        </div>
+
+        <div class="retina-explain">
+          <button type="button" id="retinaExplain" class="retina-secondary">✨ اطلب شرح النتيجة من Gemini بصوت HOLO</button>
+        </div>
+
+        <div class="retina-disclaimer">
+          تنبيه: النظام مخصص للأغراض التعليمية والبحثية فقط، ولا يُعد أداة تشخيص طبي أو بديلًا عن طبيب العيون. يجب تفسير النتائج بواسطة مختص.
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+const form=document.getElementById('form');
+const input=document.getElementById('message');
+const messages=document.getElementById('messages');
+const send=document.getElementById('send');
+const mic=document.getElementById('mic');
+const clear=document.getElementById('clear');
+const statusEl=document.getElementById('status');
+const micHint=document.getElementById('micHint');
+const player=document.getElementById('player');
+const portrait=document.getElementById('portrait');
+const mouth=document.getElementById('mouth');
+
+let history=[];
+let recognition=null;
+let audioContext=null;
+let analyser=null;
+let sourceNode=null;
+let animationFrame=0;
+let audioQueue=[];
+let playedAudioChunks=0;
+let activeAudioJob=null;
+let audioPolling=false;
+let chatController=null;
+let currentMouthOpening=0;
+
+const retinaFile=document.getElementById('retinaFile');
+const retinaFileName=document.getElementById('retinaFileName');
+const retinaPreview=document.getElementById('retinaPreview');
+const retinaPreviewWrap=document.getElementById('retinaPreviewWrap');
+const retinaAnalyze=document.getElementById('retinaAnalyze');
+const retinaReset=document.getElementById('retinaReset');
+const retinaMessage=document.getElementById('retinaMessage');
+const retinaResults=document.getElementById('retinaResults');
+const predictedClass=document.getElementById('predictedClass');
+const predictionConfidence=document.getElementById('predictionConfidence');
+const probabilities=document.getElementById('probabilities');
+const gradcamImage=document.getElementById('gradcamImage');
+const retinaExplain=document.getElementById('retinaExplain');
+
+let retinaResult=null;
+let previewObjectUrl=null;
+
+function addBubble(text,kind){
+  const d=document.createElement('div');
+  d.className='bubble '+kind;
+  d.textContent=text;
+  messages.appendChild(d);
+  messages.scrollTop=messages.scrollHeight;
+  return d;
+}
+
+function setStatus(text,isError=false){
+  statusEl.textContent='● '+text;
+  statusEl.classList.toggle('error',isError);
+}
+
+function setBusy(busy){
+  send.disabled=busy;
+  mic.disabled=busy;
+  send.textContent=busy?'...':'إرسال';
+}
+
+function stopMouth(){
+  if(animationFrame){
+    cancelAnimationFrame(animationFrame);
+    animationFrame=0;
+  }
+
+  portrait.classList.remove('speaking');
+  mouth.style.height='0%';
+  mouth.style.transform='translateY(1px) scaleX(.9)';
+  currentMouthOpening=0;
+}
+
+async function prepareAudioMeter(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+
+  if(!AudioContextClass)return false;
+
+  if(!audioContext){
+    audioContext=new AudioContextClass();
+
+    analyser=audioContext.createAnalyser();
+    analyser.fftSize=1024;
+    analyser.smoothingTimeConstant=.35;
+    analyser.minDecibels=-85;
+    analyser.maxDecibels=-15;
+  }
+
+  if(audioContext.state==='suspended'){
+    await audioContext.resume();
+  }
+
+  if(!sourceNode){
+    sourceNode=audioContext.createMediaElementSource(player);
+    sourceNode.connect(analyser);
+    analyser.connect(audioContext.destination);
+  }
+
+  return true;
+}
+
+function animateMouth(){
+  if(!analyser)return;
+
+  if(animationFrame){
+    cancelAnimationFrame(animationFrame);
+    animationFrame=0;
+  }
+
+  portrait.classList.add('speaking');
+
+  const data=new Uint8Array(analyser.fftSize);
+
+  function tick(){
+    if(player.paused||player.ended){
+      stopMouth();
+      return;
+    }
+
+    analyser.getByteTimeDomainData(data);
+
+    let sum=0;
+
+    for(let i=0;i<data.length;i++){
+      const value=(data[i]-128)/128;
+      sum+=value*value;
+    }
+
+    const rms=Math.sqrt(sum/data.length);
+    const noiseFloor=.012;
+    const speechLevel=Math.max(0,rms-noiseFloor);
+    const target=Math.min(1,Math.max(0,speechLevel*9.5));
+
+    if(target>currentMouthOpening){
+      currentMouthOpening+=(target-currentMouthOpening)*.48;
+    }else{
+      currentMouthOpening+=(target-currentMouthOpening)*.23;
+    }
+
+    if(currentMouthOpening<.045){
+      mouth.style.height='.25%';
+      mouth.style.transform='translateY(1px) scaleX(.88)';
+    }else{
+      const height=.45+currentMouthOpening*4.5;
+      const width=.88+currentMouthOpening*.12;
+
+      mouth.style.height=height+'%';
+      mouth.style.transform='translateY(1px) scaleX('+width+')';
+    }
+
+    animationFrame=requestAnimationFrame(tick);
+  }
+
+  tick();
+}
+
+async function playVoice(url){
+  if(!url)return;
+
+  audioQueue.push(url);
+
+  if(player.paused){
+    await playNextVoice();
+  }
+}
+
+async function playNextVoice(){
+  if(!audioQueue.length){
+    if(!audioPolling){
+      stopMouth();
+      setStatus('جاهز للمحادثة');
+    }
+    return;
+  }
+
+  try{
+    await prepareAudioMeter();
+
+    const url=audioQueue.shift();
+
+    player.pause();
+    player.src=url+(url.includes('?')?'&':'?')+'t='+Date.now();
+    player.currentTime=0;
+
+    await player.play();
+
+    setStatus('الشخصية بتتكلم دلوقتي');
+    animateMouth();
+
+  }catch(err){
+    stopMouth();
+    setStatus('تعذر تشغيل الصوت تلقائيًا',true);
+    addBubble('تعذر تشغيل الصوت تلقائيًا. تحقق من إعدادات الصوت في المتصفح.','audio-note');
+  }
+}
+
+async function monitorAudioJob(jobId){
+  activeAudioJob=jobId;
+  playedAudioChunks=0;
+  audioQueue=[];
+  audioPolling=true;
+
+  setStatus('بجهز الصوت...');
+
+  while(activeAudioJob===jobId){
+    const response=await fetch('/api/audio/'+jobId);
+
+    if(!response.ok){
+      throw new Error('تعذر متابعة تجهيز الصوت');
+    }
+
+    const data=await response.json();
+
+    while(playedAudioChunks<data.chunks.length){
+      audioQueue.push(data.chunks[playedAudioChunks++]);
+
+      if(player.paused){
+        await playNextVoice();
+      }
+    }
+
+    if(data.error){
+      addBubble('مشكلة في استنساخ الصوت: '+data.error,'audio-note error');
+      break;
+    }
+
+    if(data.done)break;
+
+    await new Promise(resolve=>setTimeout(resolve,250));
+  }
+
+  audioPolling=false;
+
+  if(!audioQueue.length&&player.paused){
+    stopMouth();
+    setStatus('جاهز للمحادثة');
+  }
+}
+
+player.addEventListener('ended',()=>{
+  stopMouth();
+
+  if(audioQueue.length){
+    playNextVoice();
+  }else if(!audioPolling){
+    setStatus('جاهز للمحادثة');
+  }
+});
+
+player.addEventListener('pause',()=>{
+  if(player.ended||player.currentTime===0){
+    stopMouth();
+  }
+});
+
+player.addEventListener('error',()=>{
+  stopMouth();
+  setStatus('تعذر تحميل ملف الصوت',true);
+});
+
+async function sendStreamingMessage(message,typingBubble){
+  chatController=new AbortController();
+
+  const response=await fetch('/api/chat/stream',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'Accept':'application/x-ndjson'
+    },
+    body:JSON.stringify({
+      message,
+      history:history.slice(-16),
+      voice:true
+    }),
+    signal:chatController.signal
+  });
+
+  if(!response.ok){
+    let detail='حصل خطأ أثناء الاتصال بالمساعد.';
+
+    try{
+      const errorData=await response.json();
+      detail=errorData.detail||detail;
+    }catch(e){}
+
+    throw new Error(detail);
+  }
+
+  if(!response.body){
+    throw new Error('المتصفح لا يدعم استقبال الرد التدريجي.');
+  }
+
+  const reader=response.body.getReader();
+  const decoder=new TextDecoder();
+
+  let buffer='';
+  let answer='';
+  let answerBubble=null;
+  let completed=false;
+
+  async function processEvent(line){
+    if(!line.trim())return;
+
+    const event=JSON.parse(line);
+
+    if(event.type==='token'){
+      if(typingBubble){
+        typingBubble.remove();
+        typingBubble=null;
+      }
+
+      if(!answerBubble){
+        answerBubble=addBubble('','bot');
+      }
+
+      answer+=event.text||'';
+      answerBubble.textContent=answer;
+      messages.scrollTop=messages.scrollHeight;
+
+      setStatus('بكتبلك الرد...');
+    }
+
+    else if(event.type==='complete'){
+      completed=true;
+      answer=event.answer||answer;
+
+      if(typingBubble){
+        typingBubble.remove();
+        typingBubble=null;
+      }
+
+      if(!answerBubble){
+        answerBubble=addBubble(answer,'bot');
+      }else{
+        answerBubble.textContent=answer;
+      }
+
+      history.push(
+        {role:'user',text:message},
+        {role:'model',text:answer}
+      );
+
+      history=history.slice(-16);
+
+      if(event.audio_job_id){
+        monitorAudioJob(event.audio_job_id).catch(err=>{
+          audioPolling=false;
+          setStatus('الرد جاهز لكن الصوت تعطل',true);
+          addBubble(err.message,'audio-note error');
+        });
+      }else{
+        setStatus('الرد جاهز');
+      }
+    }
+
+    else if(event.type==='error'){
+      throw new Error(event.detail||'حدث خطأ أثناء توليد الرد.');
+    }
+  }
+
+  while(true){
+    const {value,done}=await reader.read();
+
+    if(done)break;
+
+    buffer+=decoder.decode(value,{stream:true});
+
+    const lines=buffer.split('\n');
+    buffer=lines.pop()||'';
+
+    for(const line of lines){
+      await processEvent(line);
+    }
+  }
+
+  buffer+=decoder.decode();
+
+  if(buffer.trim()){
+    await processEvent(buffer);
+  }
+
+  if(!completed){
+    throw new Error('انقطع الاتصال قبل اكتمال رد Gemini.');
+  }
+}
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const message=input.value.trim();
+
+  if(!message||send.disabled)return;
+
+  addBubble(message,'user');
+  input.value='';
+
+  setBusy(true);
+  setStatus('بفكر في إجابتك...');
+
+  const typing=addBubble('جاري التفكير...','typing');
+
+  try{
+    await sendStreamingMessage(message,typing);
+
+  }catch(err){
+    typing.remove();
+
+    if(err.name!=='AbortError'){
+      addBubble(err.message||'تعذر الاتصال بالسيرفر.','bot error');
+      setStatus('فيه مشكلة في الاتصال',true);
+    }
+
+  }finally{
+    chatController=null;
+    setBusy(false);
+    input.focus();
+  }
+});
+
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+  recognition=new SpeechRecognition();
+  recognition.lang='ar-EG';
+  recognition.interimResults=true;
+  recognition.continuous=false;
+
+  recognition.onstart=()=>{
+    mic.classList.add('recording');
+    micHint.textContent='سامعك... اتكلم دلوقتي';
+    setStatus('استمع لصوتك');
+  };
+
+  recognition.onresult=e=>{
+    let finalText='';
+    let interim='';
+
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal){
+        finalText+=e.results[i][0].transcript;
+      }else{
+        interim+=e.results[i][0].transcript;
+      }
+    }
+
+    input.value=(finalText||interim).trim();
+  };
+
+  recognition.onerror=e=>{
+    micHint.textContent=e.error==='not-allowed'
+      ?'اسمح للمتصفح باستخدام الميكروفون.'
+      :'تعذر التعرف على الكلام. جرّب مرة تانية.';
+  };
+
+  recognition.onend=()=>{
+    mic.classList.remove('recording');
+
+    if(input.value.trim()){
+      micHint.textContent='تم التقاط سؤالك — جاري إرساله...';
+      setStatus('تم التقاط سؤالك');
+
+      setTimeout(()=>{
+        if(!send.disabled){
+          form.requestSubmit();
+        }
+      },250);
+
+    }else{
+      micHint.textContent='الميكروفون يعمل على Chrome وEdge.';
+      setStatus('جاهز للمحادثة');
+    }
+  };
+
+  mic.addEventListener('click',()=>{
+    try{
+      if(mic.classList.contains('recording')){
+        recognition.stop();
+      }else{
+        recognition.start();
+      }
+    }catch(e){
+      micHint.textContent='استنى لحظة وجرب تاني.';
+    }
+  });
+
+}else{
+  mic.disabled=true;
+  micHint.textContent='التعرف على الكلام غير مدعوم في المتصفح ده. استخدم Chrome أو Edge.';
+}
+
+clear.addEventListener('click',()=>{
+  if(chatController){
+    chatController.abort();
+  }
+
+  history=[];
+  activeAudioJob=null;
+  audioQueue=[];
+  audioPolling=false;
+
+  messages.innerHTML='';
+  addBubble('المحادثة اتمسحت. اسألني سؤال جديد!','bot');
+
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+
+  stopMouth();
+  setStatus('جاهز للمحادثة');
+});
+
+function setRetinaMessage(text,isError=false){
+  retinaMessage.textContent=text;
+  retinaMessage.classList.toggle('error',isError);
+}
+
+function clearRetinaResult(){
+  retinaResult=null;
+  retinaResults.style.display='none';
+  predictedClass.textContent='—';
+  predictionConfidence.textContent='—';
+  probabilities.innerHTML='';
+  gradcamImage.removeAttribute('src');
+}
+
+retinaFile.addEventListener('change',()=>{
+  const file=retinaFile.files[0];
+
+  clearRetinaResult();
+  setRetinaMessage('');
+
+  if(previewObjectUrl){
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl=null;
+  }
+
+  if(!file){
+    retinaFileName.textContent='لم يتم اختيار صورة بعد';
+    retinaPreviewWrap.style.display='none';
+    return;
+  }
+
+  if(!file.type.startsWith('image/')){
+    retinaFile.value='';
+    retinaFileName.textContent='ملف غير صالح';
+    retinaPreviewWrap.style.display='none';
+    setRetinaMessage('من فضلك اختر ملف صورة صالح.',true);
+    return;
+  }
+
+  if(file.size>15*1024*1024){
+    retinaFile.value='';
+    retinaFileName.textContent='حجم الصورة أكبر من 15 MB';
+    retinaPreviewWrap.style.display='none';
+    setRetinaMessage('حجم الصورة يجب ألا يتجاوز 15 ميجابايت.',true);
+    return;
+  }
+
+  previewObjectUrl=URL.createObjectURL(file);
+  retinaPreview.src=previewObjectUrl;
+  retinaPreviewWrap.style.display='block';
+  retinaFileName.textContent=file.name;
+});
+
+function renderRetinaResult(data){
+  retinaResult=data;
+
+  predictedClass.textContent=data.predicted_class||'غير معروف';
+
+  const confidence=Number(data.confidence);
+  predictionConfidence.textContent=Number.isFinite(confidence)
+    ?(confidence*100).toFixed(2)+'%'
+    :'غير متاح';
+
+  probabilities.innerHTML='';
+
+  const entries=Object.entries(data.probabilities||{});
+
+  entries.forEach(([name,value])=>{
+    const numericValue=Number(value);
+    const percent=Number.isFinite(numericValue)
+      ?Math.max(0,Math.min(100,numericValue*100))
+      :0;
+
+    const row=document.createElement('div');
+    row.className='probability-row';
+
+    const info=document.createElement('div');
+    info.className='probability-info';
+
+    const label=document.createElement('span');
+    label.textContent=name;
+
+    const amount=document.createElement('span');
+    amount.textContent=percent.toFixed(2)+'%';
+
+    info.append(label,amount);
+
+    const track=document.createElement('div');
+    track.className='probability-track';
+
+    const fill=document.createElement('div');
+    fill.className='probability-fill';
+    fill.style.width=percent+'%';
+
+    track.appendChild(fill);
+    row.append(info,track);
+    probabilities.appendChild(row);
+  });
+
+  if(data.gradcam_url){
+    gradcamImage.src=data.gradcam_url;
+  }
+
+  retinaResults.style.display='block';
+}
+
+retinaAnalyze.addEventListener('click',async()=>{
+  const file=retinaFile.files[0];
+
+  if(!file){
+    setRetinaMessage('اختار صورة الشبكية الأول.',true);
+    return;
+  }
+
+  if(!file.type.startsWith('image/')||file.size>15*1024*1024){
+    setRetinaMessage('تأكد إن الملف صورة وحجمه لا يتجاوز 15 ميجابايت.',true);
+    return;
+  }
+
+  retinaAnalyze.disabled=true;
+  retinaExplain.disabled=true;
+  clearRetinaResult();
+  setRetinaMessage('جاري إرسال الصورة إلى RetinaCare وتحليلها...');
+
+  try{
+    const formData=new FormData();
+    formData.append('file',file);
+
+    const response=await fetch('/api/retina/predict',{
+      method:'POST',
+      body:formData
+    });
+
+    let data;
+
+    try{
+      data=await response.json();
+    }catch(e){
+      throw new Error('السيرفر أرسل استجابة غير مفهومة.');
+    }
+
+    if(!response.ok){
+      throw new Error(data.detail||'فشل تحليل الصورة.');
+    }
+
+    if(!data.success){
+      throw new Error(data.detail||'لم تكتمل عملية التحليل.');
+    }
+
+    renderRetinaResult(data);
+    setRetinaMessage('تم تحليل الصورة بنجاح.');
+    setStatus('اكتمل تحليل الشبكية');
+
+  }catch(error){
+    setRetinaMessage(error.message||'تعذر الاتصال بخدمة RetinaCare.',true);
+    setStatus('تعذر تحليل الصورة',true);
+
+  }finally{
+    retinaAnalyze.disabled=false;
+    retinaExplain.disabled=!retinaResult;
+  }
+});
+
+retinaReset.addEventListener('click',()=>{
+  retinaFile.value='';
+  retinaFileName.textContent='لم يتم اختيار صورة بعد';
+
+  if(previewObjectUrl){
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl=null;
+  }
+
+  retinaPreview.removeAttribute('src');
+  retinaPreviewWrap.style.display='none';
+  clearRetinaResult();
+  setRetinaMessage('');
+  retinaAnalyze.disabled=false;
+  retinaExplain.disabled=true;
+});
+
+retinaExplain.addEventListener('click',()=>{
+  if(!retinaResult)return;
+
+  const result=retinaResult;
+  const probabilityText=Object.entries(result.probabilities||{})
+    .map(([name,value])=>name+': '+(Number(value)*100).toFixed(2)+'%')
+    .join('، ');
+
+  const explanationRequest=
+    'أريد شرحًا تعليميًا لنتيجة تحليل صورة شبكية العين باستخدام نموذج RetinaCare AI. '+
+    'الفئة التي توقعها النموذج: '+result.predicted_class+'. '+
+    'درجة ثقة النموذج: '+(Number(result.confidence)*100).toFixed(2)+'%. '+
+    'توزيع درجات النموذج: '+probabilityText+'. '+
+    'اشرح معنى الفئة بشكل مبسط، ووضح أن هذه نتيجة نموذج ذكاء اصطناعي وليست تشخيصًا طبيًا. '+
+    'لا تفترض وجود أعراض أو معلومات طبية غير مذكورة، وانصح بمراجعة طبيب عيون لتفسير الصورة.';
+
+  input.value=explanationRequest;
+  form.requestSubmit();
+});
+
+retinaExplain.disabled=true;
+
+fetch('/api/health')
+  .then(r=>r.json())
+  .then(data=>{
+    if(!data.gemini_configured){
+      setStatus('أضف Gemini API Key في ملف .env',true);
+    }else if(!data.voice_reference_found){
+      setStatus('ملف الصوت المرجعي غير موجود',true);
+    }
+  })
+  .catch(()=>setStatus('تعذر فحص حالة السيرفر',true));
+
+fetch('/api/retina/health')
+  .then(response=>{
+    if(!response.ok){
+      throw new Error('RetinaCare unavailable');
+    }
+    return response.json();
+  })
+  .then(data=>{
+    if(data.status==='healthy'){
+      setRetinaMessage('خدمة RetinaCare متصلة وجاهزة للتحليل.');
+    }
+  })
+  .catch(()=>{
+    setRetinaMessage('خدمة RetinaCare غير متاحة حاليًا. تأكد من تشغيل السيرفر على المنفذ 8001.',true);
+  });
+</script>
+</body>
+</html>
