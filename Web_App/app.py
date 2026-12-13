@@ -46,19 +46,144 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+
+def load_hero_image_b64():
+    hero_path = Path(__file__).resolve().parent / "assets" / "retina_hero.png"
+    if hero_path.exists():
+        return base64.b64encode(hero_path.read_bytes()).decode("utf-8")
+    return ""
+
+
 st.markdown("""
 <style>
-.block-container {padding-top: 1.6rem; padding-bottom: 2rem;}
-.hero {
-    padding: 1.8rem 2rem; border-radius: 18px;
-    background: linear-gradient(120deg,#102a43 0%,#164e63 55%,#0f766e 100%);
-    color: white; margin-bottom: 1.2rem;
+.stApp {
+    background: radial-gradient(circle at 80% 15%, #0e3a4a 0%, #071726 55%, #05101b 100%);
+    color: #e6f1f5;
 }
-.hero h1 {color:white; margin:0 0 .4rem 0;}
-.hero p {color:#e0f2f1; margin:0;}
-div[data-testid="stMetric"] {
-    background: rgba(100,116,139,.08);
-    padding: 12px 14px; border-radius: 12px;
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #071928 0%, #05111c 100%);
+    border-right: 1px solid rgba(56, 189, 248, 0.14);
+}
+.block-container {
+    padding-top: 1.4rem;
+    padding-bottom: 2.2rem;
+}
+.rc-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.6rem 1.8rem;
+    border-radius: 18px;
+    background: linear-gradient(110deg, rgba(7, 25, 40, 0.95) 0%, rgba(11, 46, 61, 0.9) 60%, rgba(15, 76, 92, 0.85) 100%);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    margin-bottom: 1.2rem;
+}
+.rc-hero-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    margin: 0 0 0.45rem 0;
+}
+.rc-hero-pill {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(20, 184, 166, 0.16);
+    border: 1px solid rgba(45, 212, 191, 0.45);
+    color: #5eead4;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+.rc-hero-desc {
+    color: #cbd5e1;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin: 0 0 0.9rem 0;
+    max-width: 680px;
+}
+.rc-tags span {
+    display: inline-block;
+    margin-right: 0.45rem;
+    margin-bottom: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    color: #e2e8f0;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.rc-hero-img {
+    width: 290px;
+    max-width: 100%;
+    border-radius: 14px;
+    border: 1px solid rgba(94, 234, 212, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    flex-shrink: 0;
+}
+.rc-spec-card {
+    background: rgba(9, 27, 43, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 14px;
+    padding: 0.95rem 1.05rem;
+    min-height: 112px;
+}
+.rc-spec-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+.rc-spec-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.2rem;
+}
+.rc-spec-sub {
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+.rc-section-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin: 1.1rem 0 0.75rem 0;
+}
+.rc-wf-card {
+    background: rgba(9, 27, 43, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 14px;
+    padding: 1rem;
+    min-height: 155px;
+}
+.rc-wf-step {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #2dd4bf;
+    margin-bottom: 0.25rem;
+}
+.rc-wf-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+}
+.rc-wf-desc {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    line-height: 1.45;
+}
+@media (max-width: 900px) {
+    .rc-hero { flex-direction: column; align-items: flex-start; }
+    .rc-hero-img { width: 100%; max-height: 210px; object-fit: cover; }
 }
 </style>
 """, unsafe_allow_html=True)
@@ -141,7 +266,6 @@ def generate_gradcam(model, arr, resized):
     )
     heatmap = tf.maximum(heatmap, 0).numpy()
 
-    # Resize and smooth
     heatmap = cv2.resize(
         heatmap,
         (resized.width, resized.height),
@@ -151,7 +275,6 @@ def generate_gradcam(model, arr, resized):
 
     base = np.asarray(resized).astype(np.uint8)
     valid_mask = np.max(base, axis=-1) > 18
-    # Slightly erode valid_mask to avoid bright/dark rim boundary artifacts
     erode_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
     inner_mask = cv2.erode(valid_mask.astype(np.uint8), erode_kernel) > 0
     norm_mask = inner_mask if np.any(inner_mask) else valid_mask
@@ -212,7 +335,6 @@ def build_patient_report_pdf(
     """Build a multi-section PDF report containing text, probabilities, and images."""
     buf = BytesIO()
     with PdfPages(buf) as pdf:
-        # Page 1: Summary & Class Probabilities + Uploaded Retinal Image
         fig = plt.figure(figsize=(8.27, 11.69), dpi=150)
         fig.patch.set_facecolor("white")
 
@@ -292,7 +414,6 @@ def build_patient_report_pdf(
         pdf.savefig(fig, bbox_inches="tight")
         plt.close(fig)
 
-        # Page 2: Available Image Outputs (if any)
         if output_cards:
             fig2 = plt.figure(figsize=(8.27, 11.69), dpi=150)
             fig2.patch.set_facecolor("white")
@@ -472,7 +593,6 @@ else:
     st.sidebar.info("Upload an image to activate the analysis pages.")
 
 
-
 def build_hologram_quad(
     pil_img: Image.Image,
     canvas_size: int = 900,
@@ -483,7 +603,6 @@ def build_hologram_quad(
         Image.Resampling.LANCZOS,
     )
 
-    # Smooth circular mask so the retinal image looks clean on a black background
     mask = Image.new("L", (tile_size, tile_size), 0)
     draw = ImageDraw.Draw(mask)
     draw.ellipse((4, 4, tile_size - 4, tile_size - 4), fill=255)
@@ -492,19 +611,15 @@ def build_hologram_quad(
     cx = (canvas_size - tile_size) // 2
     margin = 24
 
-    # Top (0 deg - outward up)
     top_img = base.rotate(0)
     canvas.paste(top_img, (cx, margin), mask)
 
-    # Bottom (180 deg - outward down)
     bot_img = base.rotate(180)
     canvas.paste(bot_img, (cx, canvas_size - tile_size - margin), mask)
 
-    # Left (90 deg - outward left)
     left_img = base.rotate(90)
     canvas.paste(left_img, (margin, cx), mask)
 
-    # Right (270 deg - outward right)
     right_img = base.rotate(270)
     canvas.paste(right_img, (canvas_size - tile_size - margin, cx), mask)
 
@@ -513,41 +628,70 @@ def build_hologram_quad(
 
 # ------------------------- Home -------------------------
 if page == "Home":
-    st.markdown("""
-    <div class="hero">
-      <h1>RetinaCare AI</h1>
-      <p>Retinal image processing, diabetic retinopathy model research,
-      vessel analysis, explainability, and evaluation dashboard.</p>
+    hero_b64 = load_hero_image_b64()
+    hero_img_html = (
+        f'<img class="rc-hero-img" src="data:image/png;base64,{hero_b64}" alt="RetinaCare AI Eye" />'
+        if hero_b64
+        else ""
+    )
+
+    st.markdown(f"""
+    <div class="rc-hero">
+      <div>
+        <div class="rc-hero-pill">AI-Powered Diabetic Retinopathy Analysis &amp; Research Platform</div>
+        <div class="rc-hero-title">RETINACARE AI</div>
+        <div class="rc-hero-desc">
+          Integrating deep learning inference, CLAHE image preprocessing, classical vascular
+          segmentation, and Grad-CAM explainability for retinal fundus research.
+        </div>
+        <div class="rc-tags">
+          <span>APTOS 2019 Dataset</span>
+          <span>EfficientNetB0 Model</span>
+          <span>Multi-Class Inference</span>
+          <span>Grad-CAM Attention</span>
+        </div>
+      </div>
+      {hero_img_html}
     </div>
     """, unsafe_allow_html=True)
 
-    st.write(
-        "An integrated research prototype for retinal image preprocessing, "
-        "five-class model inference, blood-vessel visualization, Grad-CAM, "
-        "and reviewing the team's recorded test results."
-    )
-    a, b, c, d = st.columns([1.35, 0.85, 1.45, 1.25])
-    a.metric("Dataset", "APTOS 2019")
-    b.metric("Classes", "5")
-    c.metric("Backbone", "EfficientNetB0")
-    d.metric("Input size", "224 × 224")
-
-    st.subheader("Project workflow")
-    cols = st.columns(4)
-    modules = [
-        ("Image Processing", "Resize, normalization, and CLAHE preview."),
-        ("Model Prediction", "Run the saved EfficientNetB0 checkpoint."),
-        ("Vessel Segmentation", "Classical green-channel vessel extraction."),
-        ("Grad-CAM", "Visualize image regions influencing model output."),
+    spec_cols = st.columns(4)
+    specs = [
+        ("DATASET SPECIFICATION", "APTOS 2019", "3,662 Fundus Scans · 5 Grades"),
+        ("MODEL ARCHITECTURE", "EfficientNetB0", "Transfer Learning Checkpoint"),
+        ("INPUT RESOLUTION", "224 × 224 × 3", "Aspect-Padded & Normalized"),
+        ("MODEL CHECKPOINT", "e4_resized_ft50.keras", "Ready for Inference"),
     ]
-    for col, (heading, desc) in zip(cols, modules):
+    for col, (lbl, val, sub) in zip(spec_cols, specs):
         with col:
-            st.markdown(f"#### {heading}")
-            st.write(desc)
+            st.markdown(f"""
+            <div class="rc-spec-card">
+              <div class="rc-spec-label">{lbl}</div>
+              <div class="rc-spec-val">{val}</div>
+              <div class="rc-spec-sub">{sub}</div>
+            </div>
+            """, unsafe_allow_html=True)
 
-    st.info(
-        "Research prototype only. It is not a medical device and must not "
-        "be used to diagnose, screen, or make treatment decisions."
+    st.markdown('<div class="rc-section-title">PROJECT WORKFLOW &amp; CORE MODULES</div>', unsafe_allow_html=True)
+    wf_cols = st.columns(4)
+    modules = [
+        ("01", "Image Processing", "Resize, aspect-padding, normalization, and CLAHE enhancement preview."),
+        ("02", "Model Prediction", "Five-class DR inference using the saved EfficientNetB0 checkpoint."),
+        ("03", "Vessel Segmentation", "Classical green-channel morphological vessel extraction and mask."),
+        ("04", "Grad-CAM Explainability", "Heatmap overlays highlighting regions influencing model output."),
+    ]
+    for col, (num, heading, desc) in zip(wf_cols, modules):
+        with col:
+            st.markdown(f"""
+            <div class="rc-wf-card">
+              <div class="rc-wf-step">{num} · {heading}</div>
+              <div class="rc-wf-desc">{desc}</div>
+            </div>
+            """, unsafe_allow_html=True)
+
+    st.warning(
+        "RESEARCH PROTOTYPE ONLY: This application is developed for research and educational "
+        "purposes. It is not a certified medical device and must not be used for diagnosis or treatment."
     )
 
 
@@ -720,7 +864,7 @@ elif page == "Hologram View":
     else:
         st.info("Upload a retinal image from the sidebar first.")
 
-        
+
 # ------------------------- Image Processing -------------------------
 elif page == "Image Processing":
 
@@ -738,7 +882,6 @@ elif page == "Image Processing":
                 active_image
             )
 
-            # CLAHE preprocessing in LAB color space
             rgb_array = np.asarray(resized)
 
             lab = cv2.cvtColor(
@@ -760,7 +903,6 @@ elif page == "Image Processing":
                 cv2.COLOR_LAB2RGB
             )
 
-            # Display images
             c1, c2, c3 = st.columns(3)
 
             c1.image(
@@ -781,12 +923,10 @@ elif page == "Image Processing":
                 use_container_width=True
             )
 
-            # Save processed images in session
             st.session_state["processed_image"] = np.asarray(resized)
             st.session_state["clahe_image"] = enhanced
             st.session_state["normalized_image"] = arr
 
-            # Image information
             st.subheader("Image Information")
 
             x, y, z = st.columns(3)
@@ -821,7 +961,6 @@ elif page == "Image Processing":
 
     st.divider()
 
-    # Saved preprocessing reports
     st.subheader("Saved Preprocessing Reports")
 
     reports = list_files(RESULTS, {".json"})
