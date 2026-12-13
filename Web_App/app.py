@@ -539,7 +539,6 @@ page = st.sidebar.radio(
         "Home",
         "Image Processing",
         "Model Prediction",
-        "Evaluation Results",
         "Blood Vessel Segmentation",
         "Grad-CAM",
         "Patient Report",
@@ -1066,86 +1065,7 @@ elif page == "Model Prediction":
     else:
         st.info("Upload a retinal image from the sidebar first.")
 
-# ------------------------- Evaluation Results -------------------------
-elif page == "Evaluation Results":
-    st.title("Evaluation Results")
-    st.write("Recorded evaluation results from the held-out APTOS 2019 test set.")
 
-    metrics_path = MODEL_DIR / "experiments" / "final_test_evaluation" / "test_metrics.json"
-    if not metrics_path.exists():
-        metrics_path = MODEL_DIR / "experiments" / "test_evaluated.json"
-    if not metrics_path.exists():
-        metrics_path = EVALUATION / "test_metrics.json"
-
-    if metrics_path.exists():
-        try:
-            metrics = read_json(str(metrics_path))
-            st.caption(f"Source: {metrics_path.relative_to(ROOT)}")
-            acc = get_metric_value(metrics, ["accuracy", "test_accuracy"])
-            f1 = get_metric_value(metrics, ["macro_f1", "f1_macro", "macro-f1"])
-            qwk = get_metric_value(metrics, ["qwk", "quadratic_weighted_kappa"])
-            count = get_metric_value(metrics, ["samples", "test_samples", "n_samples"])
-
-            cols = st.columns(4)
-            if acc is not None:
-                cols[0].metric("Test Accuracy", f"{acc * 100:.2f}%")
-            if f1 is not None:
-                cols[1].metric("Macro-F1", f"{f1:.4f}")
-            if qwk is not None:
-                cols[2].metric("QWK", f"{qwk:.4f}")
-            if count is not None:
-                cols[3].metric("Test samples", f"{int(count)}")
-            with st.expander("View complete metrics JSON"):
-                st.json(metrics)
-        except Exception as exc:
-            st.error(f"Could not read metrics JSON: {exc}")
-    else:
-        st.warning("No test_metrics.json file found. Browse the CSV reports below.")
-
-    st.divider()
-    st.subheader("Confusion matrix")
-    matrix_candidates = [
-        EVALUATION / "test_confusion_matrix.png",
-        MODEL_DIR / "experiments" / "final_test_evaluation" / "test_confusion_matrix.png",
-    ]
-    matrix_image = next((p for p in matrix_candidates if p.exists()), None)
-    if matrix_image:
-        st.image(str(matrix_image), caption="Saved test confusion matrix", use_container_width=True)
-    else:
-        matrix_csv = [
-            EVALUATION / "test_confusion_matrix.csv",
-            MODEL_DIR / "experiments" / "final_test_evaluation" / "test_confusion_matrix.csv",
-        ]
-        matrix_csv = next((p for p in matrix_csv if p.exists()), None)
-        if matrix_csv:
-            df = read_csv(str(matrix_csv))
-            st.dataframe(df, use_container_width=True)
-            try:
-                st.bar_chart(df.set_index(df.columns[0]))
-            except Exception:
-                pass
-        else:
-            st.info("No saved confusion matrix image or CSV was found.")
-
-    st.divider()
-    st.subheader("Evaluation CSV Reports")
-    st.markdown("""**Class Encoding Reference**
-| Class ID | DR Grade |
-|---|---|
-| 0 | No DR |
-| 1 | Mild |
-| 2 | Moderate |
-| 3 | Severe |
-| 4 | Proliferative DR |""")
-    st.info("""CSV column explanation:
-- diagnosis: Ground-truth class label.
-- pred: Model-predicted class.
-- prob_0: Probability of No DR.
-- prob_1: Probability of Mild.
-- prob_2: Probability of Moderate.
-- prob_3: Probability of Severe.
-- prob_4: Probability of Proliferative DR.""")
-    show_csv_viewer(EVALUATION, "evaluation")
 
 
 # ------------------------- Blood Vessel Segmentation -------------------------
