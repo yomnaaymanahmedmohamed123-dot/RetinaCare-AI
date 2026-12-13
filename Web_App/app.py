@@ -1061,39 +1061,10 @@ elif page == "Model Prediction":
                     "not the confirmed probability that a patient has a disease."
                 )
 
-                st.divider()
-                st.subheader("Grad-CAM Visualization")
-                g1, g2, g3 = st.columns(3, gap="large")
-                with g1:
-                    st.image(
-                        resized,
-                        caption="Original Model Input",
-                        use_container_width=True,
-                    )
-                with g2:
-                    st.image(
-                        heatmap_uint8,
-                        caption="Grad-CAM Heatmap",
-                        clamp=True,
-                        use_container_width=True,
-                    )
-                with g3:
-                    st.image(
-                        overlay,
-                        caption="Grad-CAM Overlay",
-                        use_container_width=True,
-                    )
-
-                st.caption(
-                    "Grad-CAM visualizes regions influencing this model's output "
-                    "and does not serve as a medical or diagnostic proof."
-                )
-
         except Exception as exc:
             st.error(f"Prediction failed: {exc}")
     else:
         st.info("Upload a retinal image from the sidebar first.")
-
 
 # ------------------------- Evaluation Results -------------------------
 elif page == "Evaluation Results":
