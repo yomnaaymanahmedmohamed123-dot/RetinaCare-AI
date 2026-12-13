@@ -544,6 +544,7 @@ page = st.sidebar.radio(
         "Patient Report",
         "Hologram View",
         "Doctor Hologram",
+        "AI Medical Assistant"
     ],
 )
 st.sidebar.divider()
@@ -866,7 +867,12 @@ elif page == "Hologram View":
         )
     else:
         st.info("Upload a retinal image from the sidebar first.")
+        
+# ------------------------- AI Medical Assistant -------------------------
+elif page == "AI Medical Assistant":
+    from assistant_ui import render_medical_assistant
 
+    render_medical_assistant()
 
 # ------------------------- Doctor Hologram -------------------------
 elif page == "Doctor Hologram":
