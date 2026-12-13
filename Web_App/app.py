@@ -959,35 +959,6 @@ elif page == "Image Processing":
             "Upload a retinal image from the sidebar first."
         )
 
-    st.divider()
-
-    st.subheader("Saved Preprocessing Reports")
-
-    reports = list_files(RESULTS, {".json"})
-
-    if reports:
-
-        selected = st.selectbox(
-            "Choose JSON report",
-            reports,
-            format_func=lambda p: str(p.relative_to(ROOT)),
-            key="preprocessing_json"
-        )
-
-        try:
-            st.json(read_json(str(selected)))
-
-        except Exception as exc:
-            st.error(f"Could not read report: {exc}")
-
-    else:
-        st.info("No preprocessing JSON reports found.")
-
-    show_file_gallery(
-        RESULTS / "experiments",
-        "Preprocessing Experiment Images",
-        9
-    )
 
 
 # ------------------------- Model Prediction -------------------------
