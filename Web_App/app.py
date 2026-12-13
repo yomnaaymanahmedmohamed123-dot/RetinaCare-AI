@@ -877,76 +877,19 @@ elif page == "Doctor Hologram":
         Path(__file__).resolve().parent / "assets" / "avatar_hologram.mp4"
     )
 
-    if avatar_video_path.exists():
-        video_b64 = base64.b64encode(avatar_video_path.read_bytes()).decode("utf-8")
-        components.html(
-            f"""
-            <style>
-              .doc-holo-wrap {{
-                background: #000000;
-                padding: 12px;
-                border-radius: 10px;
-                text-align: center;
-              }}
-              .doc-holo-video {{
-                width: 100%;
-                max-height: 76vh;
-                object-fit: contain;
-                background: #000000;
-                border-radius: 6px;
-              }}
-              .doc-holo-fs {{
-                margin-top: 10px;
-                padding: 8px 18px;
-                background: #0f766e;
-                color: #ffffff;
-                border: none;
-                border-radius: 6px;
-                font-size: 14px;
-                cursor: pointer;
-              }}
-            </style>
-            <div class="doc-holo-wrap" id="docHoloBox">
-              <video
-                id="docHoloVideo"
-                class="doc-holo-video"
-                src="data:video/mp4;base64,{video_b64}"
-                autoplay
-                loop
-                muted
-                playsinline
-              ></video>
-              <div>
-                <button class="doc-holo-fs" type="button" onclick="openDocHoloFullscreen()">
-                  Full Screen
-                </button>
-              </div>
-            </div>
-            <script>
-              function openDocHoloFullscreen() {{
-                const el = document.getElementById("docHoloBox");
-                if (el.requestFullscreen) {{
-                  el.requestFullscreen();
-                }} else if (el.webkitRequestFullscreen) {{
-                  el.webkitRequestFullscreen();
-                }}
-              }}
-            </script>
-            """,
-            height=560,
-        )
+    if avatar_video_path.exists() and avatar_video_path.stat().st_size > 0:
+        video_bytes = avatar_video_path.read_bytes()
+        st.video(video_bytes, loop=True, autoplay=True, muted=True)
         st.download_button(
             label="Download Doctor Hologram MP4",
-            data=avatar_video_path.read_bytes(),
+            data=video_bytes,
             file_name="doctor_hologram_loop.mp4",
             mime="video/mp4",
         )
     else:
-        st.info(
-            "Video file not found at Web_App/assets/avatar_hologram.mp4. "
-            "Run `python Web_App/generate_avatar_hologram.py` first."
+        st.warning(
+            "avatar_hologram.mp4 is missing or empty. Run `python Web_App/generate_avatar_hologram.py`."
         )
-        
 
 # ------------------------- Image Processing -------------------------
 elif page == "Image Processing":
