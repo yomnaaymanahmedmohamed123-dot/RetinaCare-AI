@@ -628,18 +628,20 @@ def build_hologram_quad(
 
 # ------------------------- Home -------------------------
 if page == "Home":
-    hero_b64 = load_hero_image_b64()
-    hero_img_html = (
-        f'<img class="rc-hero-img" src="data:image/png;base64,{hero_b64}" alt="RetinaCare AI Eye" '
-        f'style="max-width: 360px; width: 100%; height: auto; border-radius: 14px; '
-        f'object-fit: cover; box-shadow: 0 0 24px rgba(6, 28, 36, 0.9);" />'
-        if hero_b64
-        else ""
-    )
+    hero_path = Path(__file__).resolve().parent / "assets" / "Screenshot 2026-12-13 151103.png"
+    if hero_path.exists() and hero_path.stat().st_size > 0:
+        hero_b64 = base64.b64encode(hero_path.read_bytes()).decode("utf-8")
+        hero_img_html = (
+            f'<img src="data:image/png;base64,{hero_b64}" alt="RetinaCare AI Eye" '
+            f'style="width: 340px; max-width: 100%; height: auto; border-radius: 14px; '
+            f'object-fit: cover; flex-shrink: 0; box-shadow: 0 0 24px rgba(6, 28, 36, 0.9);" />'
+        )
+    else:
+        hero_img_html = ""
 
     st.markdown(f"""
-    <div class="rc-hero">
-      <div>
+    <div class="rc-hero" style="display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <div style="flex: 1; min-width: 0;">
         <div class="rc-hero-pill">AI-Powered Diabetic Retinopathy Analysis &amp; Research Platform</div>
         <div class="rc-hero-title">RETINACARE AI</div>
         <div class="rc-hero-desc">
@@ -695,8 +697,7 @@ if page == "Home":
         "RESEARCH PROTOTYPE ONLY: This application is developed for research and educational "
         "purposes. It is not a certified medical device and must not be used for diagnosis or treatment."
     )
-
-
+    
 # ------------------------- Hologram View -------------------------
 elif page == "Hologram View":
     st.title("Hologram View")
