@@ -1,0 +1,74 @@
+{
+  "disease": "Diabetic Retinopathy",
+  "description": "A diabetes-related eye disease caused by damage to retinal blood vessels.",
+  "stages": {
+    "0": {
+      "name": "No DR",
+      "description": "No apparent signs of diabetic retinopathy.",
+      "recommendation": "Continue regular diabetic eye examinations."
+    },
+    "1": {
+      "name": "Mild NPDR",
+      "description": "Early retinal changes, typically including microaneurysms.",
+      "recommendation": "Consult an eye specialist for appropriate monitoring."
+    },
+    "2": {
+      "name": "Moderate NPDR",
+      "description": "More extensive retinal vascular abnormalities.",
+      "recommendation": "Ophthalmology assessment and appropriate follow-up."
+    },
+    "3": {
+      "name": "Severe NPDR",
+      "description": "Advanced retinal vascular damage with increased risk of progression.",
+      "recommendation": "Prompt ophthalmology assessment."
+    },
+    "4": {
+      "name": "Proliferative DR",
+      "description": "Advanced disease characterized by abnormal new blood vessel growth.",
+      "recommendation": "Prompt specialist evaluation for possible treatment."
+    }
+  },
+  "risk_factors": [
+    "Poor blood glucose control",
+    "Long duration of diabetes",
+    "High blood pressure",
+    "High cholesterol"
+  ],
+  "symptoms": [
+    "Early disease may have no symptoms",
+    "Blurred vision",
+    "Floaters",
+    "Vision loss"
+  ],
+  "urgent_symptoms": [
+    "Sudden vision loss",
+    "Sudden increase in floaters",
+    "A curtain-like shadow over vision"
+  ],
+  "treatments": [
+    "Diabetes and blood pressure management",
+    "Anti-VEGF injections when clinically indicated",
+    "Laser treatment when clinically indicated",
+    "Vitrectomy in selected advanced cases"
+  ],
+  "limitations": [
+    "AI screening is not a definitive medical diagnosis.",
+    "Model confidence is not the probability of having the disease.",
+    "Diabetic macular edema requires separate clinical assessment.",
+    "Treatment decisions must be made by a qualified ophthalmologist."
+  ],
+  "references": [
+    {
+      "organization": "National Eye Institute",
+      "url": "https://www.nei.nih.gov/"
+    },
+    {
+      "organization": "American Academy of Ophthalmology",
+      "url": "https://www.aao.org/"
+    },
+    {
+      "organization": "American Diabetes Association",
+      "url": "https://diabetes.org/"
+    }
+  ]
+}
