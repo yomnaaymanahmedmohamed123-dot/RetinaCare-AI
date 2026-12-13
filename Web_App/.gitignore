@@ -2,3 +2,6 @@
 .streamlit/secrets.toml
 
 voice_samples/
+
+.streamlit/secrets.toml
+voice_samples/
