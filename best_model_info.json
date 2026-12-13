@@ -1,0 +1,13 @@
+{
+  "selected_by": "highest validation macro-F1, ties broken by lower validation loss (test set not used)",
+  "name": "e4_resized_ft50",
+  "changes": "Head 8 epochs then fine-tune last 50 layers, lr 3e-5",
+  "preprocessing": "resized",
+  "val_loss": 0.5706984996795654,
+  "val_accuracy": 0.7814207650273224,
+  "val_macro_f1": 0.6526123739278574,
+  "val_qwk": 0.8739246131190741,
+  "val_skip_grade_errors": 25,
+  "source_checkpoint": "experiments\\e4_resized_ft50.keras",
+  "saved_as": "APTOS_Best_Checkpoint.keras"
+}
